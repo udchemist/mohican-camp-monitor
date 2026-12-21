@@ -57,6 +57,11 @@ program. GitHub still keeps the schedule, the memory and the dashboard.
   `mohican-runner.vbs` in your Startup folder (Win+R, type `shell:startup`).
 - **Your PC must be on, signed in and awake** for checks to happen — especially
   from about 6:15 to 7:30 AM Eastern on release mornings.
+- **Wake-up task:** a Windows scheduled task called **Mohican monitor wake**
+  wakes the PC at 6:00 AM every day and keeps it awake until 7:40 AM. It only
+  works while the PC is **plugged in** (Windows doesn't allow wake-ups on
+  battery here), and it can't help if the PC is shut down or nobody is signed
+  in. To remove it, open Task Scheduler and delete that task.
 - To check it's connected: repository **Settings → Actions → Runners** should
   show **home-pc** as *Idle* or *Active*.
 - To set it up on a different PC: in **Settings → Actions → Runners → New
