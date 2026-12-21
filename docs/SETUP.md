@@ -44,6 +44,32 @@ The monitor needs permission to save its history between checks.
 
 Nothing else is needed here. The page appears after the first check (Step 6).
 
+## Step 3b — Let your PC do the checking
+
+ReserveOhio refuses requests from GitHub's own servers (error 403), so the actual
+checking runs on **your PC**, using GitHub's official "self-hosted runner"
+program. GitHub still keeps the schedule, the memory and the dashboard.
+(This was already set up on the home PC in December 2026.)
+
+- The runner lives in `C:\Users\<you>\actions-runner` and is registered to the
+  repository as **home-pc** with the label **mohican-home**.
+- It starts hidden whenever you sign in to Windows, from the file
+  `mohican-runner.vbs` in your Startup folder (Win+R, type `shell:startup`).
+- **Your PC must be on, signed in and awake** for checks to happen — especially
+  from about 6:15 to 7:30 AM Eastern on release mornings.
+- To check it's connected: repository **Settings → Actions → Runners** should
+  show **home-pc** as *Idle* or *Active*.
+- To set it up on a different PC: in **Settings → Actions → Runners → New
+  self-hosted runner**, pick Windows, follow GitHub's commands, and when asked
+  for labels type `mohican-home`. Then put the Startup file on that PC.
+- To stop using this PC: delete `mohican-runner.vbs` from the Startup folder,
+  then remove **home-pc** under **Settings → Actions → Runners**.
+
+**Safety:** because the repository is public, the repository is set so that
+pull requests from other people can't run anything until you approve them.
+Never click **Approve and run** on a pull request from someone you don't know —
+it would run their code on your PC.
+
 ## Step 4 — Create the Discord webhook and store it safely
 
 A *webhook* is a private web address that lets the monitor post into one Discord channel.

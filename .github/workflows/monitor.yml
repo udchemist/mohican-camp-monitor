@@ -2,6 +2,9 @@
 # GitHub wakes this up every 10 minutes; the program itself decides whether a
 # check is due using `check_interval_minutes` in config.yaml (default 30), so
 # you never need to edit this file to change the frequency.
+# The check itself runs on your own PC (a "self-hosted runner", label
+# mohican-home), because ReserveOhio blocks GitHub's own servers. Only the
+# dashboard publishing step runs on GitHub's servers. See docs/SETUP.md.
 # Note: GitHub may start scheduled runs late (sometimes 10-30 minutes) or skip
 # one when busy. Release mornings are handled separately by release-watch.yml.
 name: Check availability
@@ -32,22 +35,25 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # Runs on your PC: ReserveOhio refuses requests from GitHub's data centers.
+    runs-on: [self-hosted, mohican-home]
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      ran: ${{ steps.check.outputs.ran }}
+    defaults:
+      run:
+        shell: '"C:\Program Files\Git\bin\bash.exe" --noprofile --norc -eo pipefail {0}'
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       PYTHONPATH: src
+      GIT_TERMINAL_PROMPT: "0"
+      GCM_INTERACTIVE: never
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-          cache: pip
-      - run: pip install -r requirements.txt
+      - name: Set up Python
+        run: bash .github/scripts/python-env.sh
       - name: Load saved state
         run: bash .github/scripts/state.sh load
       - name: Check ReserveOhio
@@ -56,13 +62,13 @@ jobs:
           before=$(sha1sum state/state.json 2>/dev/null || echo none)
           MODE="${{ inputs.mode }}"
           if [ "$MODE" = "send a Discord test message" ]; then
-            python -m camp_monitor test-discord || status=$?
+            "$PY" -m camp_monitor test-discord || status=$?
           elif [ "$MODE" = "validate (compare with the website)" ]; then
-            python -m camp_monitor validate || status=$?
+            "$PY" -m camp_monitor validate || status=$?
           elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python -m camp_monitor check --force || status=$?
+            "$PY" -m camp_monitor check --force || status=$?
           else
-            python -m camp_monitor check || status=$?
+            "$PY" -m camp_monitor check || status=$?
           fi
           after=$(sha1sum state/state.json 2>/dev/null || echo none)
           if [ "$before" != "$after" ]; then echo "ran=true" >> "$GITHUB_OUTPUT"; else echo "ran=false" >> "$GITHUB_OUTPUT"; fi
@@ -70,19 +76,38 @@ jobs:
       - name: Save state
         if: always() && steps.check.outputs.ran == 'true'
         run: bash .github/scripts/state.sh save
-      - name: Upload dashboard
+      - name: Hand the dashboard to the publish step
         if: always() && steps.check.outputs.ran == 'true'
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
+          name: dashboard
           path: site
-      - name: Publish dashboard
-        id: deploy
-        if: always() && steps.check.outputs.ran == 'true'
-        uses: actions/deploy-pages@v5
-        continue-on-error: true
+          include-hidden-files: true
+          retention-days: 1
       - name: Keep schedule enabled
         if: always()
         continue-on-error: true
         run: |
           gh workflow enable monitor.yml >/dev/null 2>&1 || true
           gh workflow enable release-watch.yml >/dev/null 2>&1 || true
+
+  publish:
+    # Publishing the dashboard doesn't contact ReserveOhio, so it runs on GitHub.
+    needs: check
+    if: always() && needs.check.outputs.ran == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dashboard
+          path: site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - name: Publish dashboard
+        id: deploy
+        uses: actions/deploy-pages@v5

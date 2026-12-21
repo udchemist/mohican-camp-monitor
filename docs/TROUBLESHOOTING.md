@@ -22,6 +22,27 @@ To find out what happened, first look at the **Actions** tab. Click the run with
    - If it prints site counts, the connection works again.
    - If it shows "not in the expected format" or an HTTP 404, ReserveOhio has changed its website. See the next section.
 
+## Checks stay "Queued" / the runner is offline
+
+The checks run on your PC (see SETUP.md Step 3b). If runs on the **Actions** tab
+sit at *Queued*, or **Settings → Actions → Runners** shows **home-pc** as
+*Offline*:
+
+1. Make sure the PC is on, awake, and you're signed in.
+2. Start the runner by double-clicking `mohican-runner.vbs` in your Startup
+   folder (Win+R, type `shell:startup`, Enter). Nothing visible appears; refresh
+   the Runners page after a few seconds.
+3. Queued runs start by themselves once it's back. Runs queued for more than
+   24 hours are dropped by GitHub, which is harmless.
+
+## "ReserveOhio returned HTTP 403"
+
+ReserveOhio refused the request. If this appears in a run that says
+`ubuntu-latest`, the check ran on GitHub's servers by mistake — make sure the
+workflow says `runs-on: [self-hosted, mohican-home]`. If it happens on your PC,
+ReserveOhio may be blocking your home connection too: pause the monitor
+(SETUP.md, "Pausing it") and check again in a day. Don't try to get around it.
+
 ## ReserveOhio changes its website
 
 **Symptoms:**

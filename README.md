@@ -1,6 +1,6 @@
 # Mohican Campsite Monitor
 
-Watches **Mohican State Park Campground** (Ohio) on ReserveOhio for electric and full-hookup campsites that fit your summer trip. It posts to your **Discord** channel when something opens up and keeps a **dashboard web page** up to date. It runs on GitHub's free servers, so your computer can be off.
+Watches **Mohican State Park Campground** (Ohio) on ReserveOhio for electric and full-hookup campsites that fit your summer trip. It posts to your **Discord** channel when something opens up and keeps a **dashboard web page** up to date. GitHub keeps the schedule and the dashboard, but the checks themselves run on your own PC (ReserveOhio blocks GitHub's servers), so that PC needs to be on and awake.
 
 It **never books anything by itself**. When it finds something, you book it on ReserveOhio yourself.
 
