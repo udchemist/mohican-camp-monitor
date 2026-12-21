@@ -29,8 +29,9 @@ def _notifier(cfg_enabled: bool, dry_run: bool):
         logging.info("Discord is turned off in config.yaml — messages will only be printed.")
         return ConsoleNotifier()
     if not os.environ.get("DISCORD_WEBHOOK_URL"):
-        logging.warning("DISCORD_WEBHOOK_URL is not set — printing messages instead of sending.")
-        return ConsoleNotifier()
+        logging.warning("DISCORD_WEBHOOK_URL is not set — printing messages instead of sending "
+                        "(they'll be sent once Discord is set up).")
+        return ConsoleNotifier(delivers=False)
     return DiscordNotifier.from_env()
 
 

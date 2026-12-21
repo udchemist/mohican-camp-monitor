@@ -39,9 +39,12 @@ class ConsoleNotifier(Notifier):
     """Prints messages instead of sending them (dry runs / local testing)."""
     name = "console"
 
-    def __init__(self, out=print):
+    def __init__(self, out=print, delivers: bool = True):
         self.out = out
         self.sent: list[Message] = []
+        # delivers=False: nobody actually receives these (Discord not set up
+        # yet), so alerts stay pending and are sent once Discord works.
+        self.delivers = delivers
 
     def send(self, messages):
         for m in messages:

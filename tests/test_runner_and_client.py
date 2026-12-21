@@ -253,3 +253,15 @@ def test_manual_check_now_runs_even_during_release_watch(project):
     at = dt.datetime(2027, 1, 4, 7, 5, tzinfo=EASTERN).astimezone(UTC)
     run_check(project, silent(), now=at, force=True, snapshot=real_snapshot())
     assert State.load(project.state).last_attempt is not None
+
+
+def test_alerts_wait_until_discord_is_set_up(project):
+    """Checks run before the webhook exists must not use up the alerts."""
+    from camp_monitor.notify import ConsoleNotifier
+    now = dt.datetime(2026, 12, 20, 23, 30, tzinfo=UTC)
+    printed = ConsoleNotifier(out=lambda *_: None, delivers=False)
+    run_check(project, printed, now=now, snapshot=real_snapshot())
+    assert printed.sent                                   # something was found
+    later = silent()
+    run_check(project, later, now=now + dt.timedelta(minutes=30), force=True, snapshot=real_snapshot())
+    assert [m.title for m in later.sent if "campsite change" in m.title]

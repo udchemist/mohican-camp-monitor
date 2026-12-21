@@ -185,6 +185,8 @@ def run_check(paths: Paths, notifier: Notifier | None, client: ReserveOhioClient
         _finish(paths, cfg, book, analysis, state, bookings, snap, now)
         return 1
 
+    if not getattr(notifier, "delivers", True):
+        _revert(state, plan, before)        # nobody saw them: keep them pending
     state.record_success(now)
     _finish(paths, cfg, book, analysis, state, bookings, snap, now)
     log.info("Check complete: %d qualifying sites, %d single stays, %d split stays, %d group ranges, %d message(s).",
