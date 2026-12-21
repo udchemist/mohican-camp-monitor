@@ -19,8 +19,8 @@ PREF = (D(2027, 6, 18), D(2027, 6, 27))
 
 @pytest.fixture
 def project(tmp_path):
-    for f in ("config.yaml", "booked.yaml"):
-        shutil.copy(ROOT / f, tmp_path / f)
+    shutil.copy(ROOT / "config.yaml", tmp_path / "config.yaml")
+    (tmp_path / "booked.yaml").write_text("reservations: []\n")   # tests don't use your real bookings
     (tmp_path / "data").mkdir()
     shutil.copy(ROOT / "data" / "sites.csv", tmp_path / "data" / "sites.csv")
     return Paths(tmp_path)

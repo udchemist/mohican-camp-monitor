@@ -70,8 +70,8 @@ def test_back_online_message_only_after_a_gap():
 
 
 def test_check_after_outage_says_back_online(tmp_path):
-    for f in ("config.yaml", "booked.yaml"):
-        shutil.copy(ROOT / f, tmp_path / f)
+    shutil.copy(ROOT / "config.yaml", tmp_path / "config.yaml")
+    (tmp_path / "booked.yaml").write_text("reservations: []\n")   # tests don't use your real bookings
     (tmp_path / "data").mkdir()
     shutil.copy(ROOT / "data" / "sites.csv", tmp_path / "data" / "sites.csv")
     paths = Paths(tmp_path)

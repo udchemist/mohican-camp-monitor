@@ -54,7 +54,8 @@ def test_bookings_parse_and_validate():
     with pytest.raises(ConfigError, match="status"):
         parse_bookings({"reservations": [{"site": 1, "arrival": "2027-06-18", "departure": "2027-06-20",
                                           "status": "paid"}]})
-    assert parse_bookings(yaml.safe_load((ROOT / "booked.yaml").read_text())) == []
+    # your real booked.yaml must always be valid (its contents change as you book)
+    assert isinstance(parse_bookings(yaml.safe_load((ROOT / "booked.yaml").read_text())), list)
 
 
 def test_every_excluded_site_is_ignored_even_when_free(cfg, book):
