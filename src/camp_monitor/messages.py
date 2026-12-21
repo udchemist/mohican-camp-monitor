@@ -56,7 +56,8 @@ def how_to_book(book: SiteBook, sites, dates: str | None = None) -> str:
     names = ", ".join(f"*{ro_name(book, s)}*" for s in list(sites)[:5])
     when = f"**{dates}**" if dates else "the dates"
     return (f"📝 **To book:** open the link → set {when} in the date box at the top → "
-            f"find {names} in the Site List.")
+            f"find {names} in the Site List. Booking for another family? At checkout, change the "
+            f"**occupant name** to whoever is staying at that site.")
 
 
 def build_messages(cfg: Config, book: SiteBook, analysis: Analysis, plan: Plan, type_of,
@@ -141,7 +142,8 @@ def build_messages(cfg: Config, book: SiteBook, analysis: Analysis, plan: Plan, 
         if len(plan.splits) > cap:
             lines.append(f"…and {len(plan.splits) - cap} more — see the dashboard.")
         lines.append("📝 **To book:** make one reservation per numbered line — for each, set that line's "
-                     "dates in the date box, then find that site in the Site List.")
+                     "dates in the date box, then find that site in the Site List. At checkout, set the "
+                     "**occupant name** to whoever is staying there.")
         msgs.append(Message("🔀 Stay possible with a campsite change", lines, url, ORANGE, footer))
 
     # ---------------- gone
