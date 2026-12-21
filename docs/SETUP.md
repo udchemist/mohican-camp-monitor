@@ -207,7 +207,11 @@ In `config.yaml`, change `check_interval_minutes`. The smallest allowed value is
 
 ### Pausing it
 
-Go to **Actions → Check availability**, click **···**, then **Disable workflow**. Do the same for **Release-morning watch**. Use **Enable workflow** to turn them back on.
+Go to **Actions → Check availability**, click **···**, then **Disable workflow**. Do the same for **Release-morning watch** and **Offline warning** (otherwise it will report the monitor as offline). Use **Enable workflow** to turn them back on.
+
+### If you get "Campsite monitor is offline"
+
+The PC that does the checks has gone quiet for 3 hours or more. Turn it on, plug it in and sign in; the next check posts "back online". See TROUBLESHOOTING.md, "Checks stay Queued / the runner is offline". To change the 3 hours, edit `offline_alert_hours` in `config.yaml`.
 
 ---
 

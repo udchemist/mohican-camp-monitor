@@ -51,6 +51,10 @@ group:
 monitoring:
   # How often to check, in minutes (smallest allowed: 10).
   check_interval_minutes: 30
+  # Post "monitor is offline" to Discord if there has been no successful
+  # check for this many hours (the PC doing the checks may be off or asleep).
+  # A reminder follows once a day while it stays offline.
+  offline_alert_hours: 3
   # Release mornings: new arrival dates open 6 months ahead, reportedly
   # around 7:00 AM Eastern. The monitor watches closely in this window.
   release_watch:

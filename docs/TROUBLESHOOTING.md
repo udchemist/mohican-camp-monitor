@@ -24,6 +24,8 @@ To find out what happened, first look at the **Actions** tab. Click the run with
 
 ## Checks stay "Queued" / the runner is offline
 
+This is also what a **"Campsite monitor is offline"** message in Discord means.
+
 The checks run on your PC (see SETUP.md Step 3b). If runs on the **Actions** tab
 sit at *Queued*, or **Settings → Actions → Runners** shows your runner as
 *Offline*:

@@ -101,6 +101,21 @@ Rules:
 - Unchanged availability is **never** re-announced.
 - Each update lists up to `max_items_per_message` items (default 12). The dashboard shows everything.
 
+## Offline warning
+
+The checks run on your PC, so if the PC is off, asleep or signed out, they
+simply stop. A separate routine, **Offline warning** (`watchdog.yml`), runs on
+GitHub's own servers every hour. It never contacts ReserveOhio; it only reads
+the monitor's saved memory.
+
+- If there has been no successful check for `offline_alert_hours` (default 3),
+  it posts **"Campsite monitor is offline"** to Discord, with the time of the
+  last good check and any release morning coming up in the next two days.
+- While it stays offline, you get **one reminder per day**, not one per hour.
+  (Which warnings were already sent is remembered in GitHub's Actions cache.)
+- The first successful check afterwards posts **"Campsite monitor is back online"**.
+- Nothing is posted before the very first successful check, or if Discord isn't set up.
+
 ## History
 
 `state.json` is saved on the `monitor-state` branch. For every opportunity it records:

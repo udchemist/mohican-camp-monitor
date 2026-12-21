@@ -108,15 +108,45 @@ def cmd_test_discord(paths: Paths) -> int:
     return 0
 
 
+def cmd_watchdog(paths: Paths, send: bool) -> int:
+    """Runs on GitHub's servers: warn if the PC doing the checks has gone quiet."""
+    from .state import State
+    from .watchdog import offline_alert
+    cfg = load_config(paths.config)
+    state = State.load(paths.state)
+    alert = offline_alert(cfg, state, dt.datetime.now(dt.timezone.utc))
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a", encoding="utf-8") as f:
+            f.write(f"alert_key={alert.key if alert else ''}\n")
+    if alert is None:
+        print(f"OK: last successful check {state.last_success or 'never'}.")
+        return 0
+    print(f"OFFLINE ({alert.key}): {alert.message.title}")
+    print(alert.message.text())
+    if send:
+        n = _notifier(cfg.discord_enabled, False)
+        if not getattr(n, "delivers", True):
+            print("Not sent: Discord isn't set up (DISCORD_WEBHOOK_URL missing).")
+            return 1
+        try:
+            n.send([alert.message])
+        except NotifyError as e:
+            print(f"FAILED: {e}")
+            return 1
+    return 0
+
+
 def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser(prog="camp_monitor", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["check", "release-watch", "validate", "build-sites", "test-discord"])
+    p.add_argument("command", choices=["check", "release-watch", "validate", "build-sites", "test-discord", "watchdog"])
     p.add_argument("--force", action="store_true", help="check even if not due yet")
     p.add_argument("--dry-run", action="store_true", help="print messages instead of sending")
+    p.add_argument("--send", action="store_true", help="(watchdog) post the offline warning to Discord")
     p.add_argument("--site", type=int, help="(validate) show night-by-night detail for one site")
     p.add_argument("--wait-only", action="store_true",
                    help="(release-watch) only decide/wait; writes watch=true|false for GitHub Actions")
@@ -146,6 +176,8 @@ def main(argv=None) -> int:
             return cmd_build_sites(paths)
         if a.command == "test-discord":
             return cmd_test_discord(paths)
+        if a.command == "watchdog":
+            return cmd_watchdog(paths, a.send)
     except ConfigError as e:
         logging.error("SETTINGS PROBLEM: %s", e)
         return 2

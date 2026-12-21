@@ -1,6 +1,8 @@
 # Roadmap
 
-## Done (version 1)
+## Done
+
+**Version 1 (Dec 20, 2026)**
 
 - Availability monitor for Mohican Campground, covering electric and full-hookup sites, with your exclusions.
 - Every arrival/departure combination checked; the preferred June 18–27 stay is ranked first.
@@ -10,7 +12,15 @@
 - Dashboard on GitHub Pages.
 - Release calendar, an evening-before reminder, and a close watch on release mornings that records the actual release time.
 - Plain-English setup and troubleshooting guides.
-- 71 automated tests, including real ReserveOhio data captured on 2026-12-20.
+
+**Since going live (Dec 21, 2026)**
+
+- **Checks run on a home PC.** ReserveOhio blocks GitHub's servers (HTTP 403), so the checks run on a PC through GitHub's self-hosted runner; GitHub still keeps the schedule, memory and dashboard. `tools/windows/setup-pc.ps1` makes the runner start at sign-in and wakes the PC at 6:00 AM daily.
+- **Offline warning.** A routine on GitHub's servers posts to Discord if there's been no successful check for 3 hours, then once a day; the next good check posts "back online".
+- **Alerts wait for Discord.** Alerts found before Discord was set up are kept and sent once it works, instead of being counted as sent.
+- **Manual "check now" always runs**, even during a release-morning watch.
+- Setup guide rewritten so anyone can follow it (fork, PC setup, Discord).
+- 82 automated tests, including real ReserveOhio data captured on 2026-12-20.
 
 ## Next (small, worth doing)
 
@@ -27,7 +37,8 @@
 ## Later (optional)
 
 - **SMS or email alerts.** Add a new notifier class in `src/camp_monitor/notify.py`, for example using Twilio or email. Nothing else needs to change.
-- **More exact release-morning timing.** A free external timer (such as cron-job.org) could start the release watch at an exact minute through GitHub's API. That would need a GitHub token stored on that service, so only do it if GitHub's built-in timer proves unreliable.
+- **More exact release-morning timing.** GitHub's timer still decides when the PC starts the release watch. If those runs start too late, Windows Task Scheduler on the PC could start the watch itself at 6:45 AM instead.
+- **A backup PC.** A second PC with the same runner label (`mohican-home`) would take over whenever the first is off. Both can be connected at once.
 - **Booking-preparation checklist page.** One click from an alert would show a step-by-step card for each site still needed in the group: site, dates, nights, link, and which family or account is booking it. You would still book on ReserveOhio yourself.
 - **Other parks.** Changing `park_id` / `facility_id` and rebuilding `data/sites.csv` would point the monitor at another Ohio state park. The area definitions (A–H) are specific to Mohican.
 

@@ -14,6 +14,7 @@ It **never books anything by itself**. When it finds something, you book it on R
   - **Group options:** 5 sites (or at least 4) for the same dates, as close together as possible. Partial groups of 1–3 sites are also shown, so you can build a group over time.
 - **Puts your preferred stay first.** June 18–27 is highlighted everywhere.
 - **Doesn't repeat itself.** Unchanged availability is never re-announced, and the same opportunity is announced at most once per hour.
+- **Warns you if it stops.** The checks run on your PC; if there's been no successful check for 3 hours (PC off, asleep or signed out), a separate routine on GitHub's servers posts "Campsite monitor is offline" to Discord, then a reminder once a day until it's back.
 - **Remembers history:** when each opportunity first appeared, disappeared, and came back.
 
 ## Where things are

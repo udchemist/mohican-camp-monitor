@@ -91,6 +91,7 @@ jobs:
         run: |
           gh workflow enable monitor.yml >/dev/null 2>&1 || true
           gh workflow enable release-watch.yml >/dev/null 2>&1 || true
+          gh workflow enable watchdog.yml >/dev/null 2>&1 || true
 
   publish:
     # Publishing the dashboard doesn't contact ReserveOhio, so it runs on GitHub.

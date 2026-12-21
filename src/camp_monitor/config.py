@@ -41,6 +41,7 @@ class Config:
     adjacent_meters: float = 35.0
     walking_meters: float = 400.0
     check_interval_minutes: int = 30
+    offline_alert_hours: int = 3
     release_watch: ReleaseWatch = field(default_factory=ReleaseWatch)
     discord_enabled: bool = True
     min_minutes_between_repeats: int = 60
@@ -154,6 +155,9 @@ def parse_config(raw: dict) -> Config:
         walking_meters=float(_get(raw, "group.walking_meters", 400)),
         check_interval_minutes=_int(
             _get(raw, "monitoring.check_interval_minutes", 30), "monitoring.check_interval_minutes", 10
+        ),
+        offline_alert_hours=_int(
+            _get(raw, "monitoring.offline_alert_hours", 3), "monitoring.offline_alert_hours", 1, 48
         ),
         release_watch=ReleaseWatch(
             enabled=bool(rw.get("enabled", True)),

@@ -1,0 +1,61 @@
+# Offline warning.
+# The availability checks run on your PC. If that PC is off, asleep or signed
+# out, the checks stop silently. This routine runs on GitHub's own servers every
+# hour (it never contacts ReserveOhio), reads the monitor's saved memory, and
+# posts "Campsite monitor is offline" to Discord when there has been no
+# successful check for `offline_alert_hours` (config.yaml, default 3).
+# You get one warning per outage, then one reminder per day while it lasts.
+name: Offline warning
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write        # remember which warnings were already sent (cache)
+
+concurrency:
+  group: offline-warning
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Load saved state
+        run: bash .github/scripts/state.sh load
+      - name: Has the PC gone quiet?
+        id: plan
+        run: python -m camp_monitor watchdog
+      - name: Already warned about this?
+        id: seen
+        if: steps.plan.outputs.alert_key != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: .watchdog-sent
+          key: offline-warning-${{ steps.plan.outputs.alert_key }}
+          lookup-only: true
+      - name: Post the warning to Discord
+        if: steps.plan.outputs.alert_key != '' && steps.seen.outputs.cache-hit != 'true'
+        run: |
+          python -m camp_monitor watchdog --send
+          mkdir -p .watchdog-sent && date -u > .watchdog-sent/sent.txt
+      - name: Remember it was sent
+        if: steps.plan.outputs.alert_key != '' && steps.seen.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .watchdog-sent
+          key: offline-warning-${{ steps.plan.outputs.alert_key }}

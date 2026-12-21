@@ -18,6 +18,7 @@ from .reserveohio import ReserveOhioClient, ReserveOhioError, ReserveOhioFormatE
 from .sites import SiteBook, load_sites
 from .state import State, iso, parse_time
 from .tracker import Plan, update
+from .watchdog import back_online_message
 
 log = logging.getLogger(__name__)
 ALERT_REPEAT = dt.timedelta(hours=6)
@@ -169,6 +170,10 @@ def run_check(paths: Paths, notifier: Notifier | None, client: ReserveOhioClient
         if rel:
             to_send.append(M.reminder_message(cfg, rel, tomorrow))
             state.reminders_sent = (state.reminders_sent + [rem_key])[-60:]
+
+    back = back_online_message(cfg, state, now)
+    if back:
+        to_send.append(back)
 
     if state.failure_alert_sent or state.website_alert_sent:
         to_send.append(M.status_message("✅ Monitor is working again",
