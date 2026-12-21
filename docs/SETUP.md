@@ -184,6 +184,7 @@ Go to **Settings → Pages**. The address looks like `https://YOUR-GITHUB-NAME.g
 ### When an alert arrives
 
 1. Open the ReserveOhio link in the alert. Log in, find the site number, choose the dates shown, and book.
+   - Booking a site for another family is allowed (ReserveOhio, Dec 2026): at checkout, change the **occupant name** to the person who will actually stay there.
 2. Afterwards, record it: open **booked.yaml** on GitHub, click ✏️, and add for example:
 
    ```yaml
