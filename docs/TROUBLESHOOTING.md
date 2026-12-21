@@ -82,7 +82,7 @@ ReserveOhio may be blocking your home connection too: pause the monitor
 1. Run **Actions → Check availability → Run workflow → send a Discord test message**.
 2. If it says the webhook was rejected (HTTP 401/403/404), the webhook was deleted or the channel changed.
    - Create a new webhook ([SETUP Step 4](SETUP.md#step-4--create-the-discord-webhook-and-store-it-safely)).
-   - Then go to **Settings → Secrets and variables → Actions**, click `DISCORD_WEBHOOK_URL`, choose **Update**, and paste the new address.
+   - Then go to **Settings → Secrets and variables → Actions**. Next to `DISCORD_WEBHOOK_URL`, click the **pencil (edit)** icon, paste the new address in the **Value** box, and click **Update secret**.
 3. If it says the address is "missing", the secret name is misspelled. It must be exactly `DISCORD_WEBHOOK_URL`.
 4. Check that `discord: enabled: true` is set in `config.yaml`.
 5. If the test works but you get no alerts, there may simply be nothing new.

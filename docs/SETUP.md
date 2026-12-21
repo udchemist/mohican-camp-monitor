@@ -79,25 +79,37 @@ it would run their code on your PC.
 
 A *webhook* is a private web address that lets the monitor post into one Discord channel.
 
-**In Discord** (desktop app or discord.com):
+**In Discord** (desktop app or discord.com in a browser — not the phone app):
 
-1. Hover over the channel you want alerts in, then click the **⚙️ gear** (Edit Channel).
-2. Click **Integrations**, then **Webhooks**, then **New Webhook**.
-3. Click the new webhook (it may be called "Spidey Bot" or "Captain Hook").
+You need to own the server, or have the **Manage Webhooks** permission in it.
+If you don't have a server yet, click the **+** at the bottom of the server list
+on the left to make a private one just for alerts.
+
+1. Hover over the channel you want alerts in, then click the **⚙️ gear** next to its name (**Edit Channel**).
+2. In the left menu, click **Integrations**.
+3. Next to **Webhooks**, click **Create Webhook**.
+   - If the channel already has webhooks, the button says **View Webhooks** instead. Click it, then click **New Webhook**.
+4. Click the new webhook to open it (Discord gives it a random name such as "Spidey Bot" or "Captain Hook").
    - Rename it to `Mohican Monitor` if you like.
-   - Check that the **Channel** is right.
-4. Click **Copy Webhook URL**, then **Save Changes**.
+   - Check that the **Channel** box shows the right channel.
+5. Click **Copy Webhook URL**. It starts with `https://discord.com/api/webhooks/`.
+   - Paste it exactly as copied. Don't add anything to the end (some guides say to add `/github` — that's for a different use and would break the alerts).
+6. If Discord shows **Save Changes** at the bottom, click it.
 
-> Treat this address like a password. Anyone who has it can post in your channel. Don't put it in any file.
+> Treat this address like a password. Anyone who has it can post in your channel. Don't put it in any file, email or chat message.
+> If it ever leaks, go back to the webhook, click **Delete Webhook**, make a new one, and update the GitHub secret (see "Discord notifications stop working" in TROUBLESHOOTING.md).
 
 **In GitHub:**
 
-1. In your repository, go to **Settings → Secrets and variables → Actions**.
-2. Click **New repository secret**.
-3. Fill it in:
-   - **Name:** `DISCORD_WEBHOOK_URL` (exactly like this)
+1. In your repository, click **Settings** (top menu; if you don't see it, it's under the **⋯** menu).
+2. In the left menu, click **Secrets and variables**, then **Actions**.
+3. Make sure the **Secrets** tab is selected, then click **New repository secret**.
+4. Fill it in:
+   - **Name:** `DISCORD_WEBHOOK_URL` (exactly like this, all capitals, underscores)
    - **Secret:** paste the webhook address you copied
-4. Click **Add secret**.
+5. Click **Add secret**.
+
+Afterwards GitHub only shows the secret's name, never the address itself. That's normal.
 
 The monitor never @mentions anyone. It simply posts messages in that channel.
 
@@ -127,10 +139,11 @@ If you make a mistake, the **Tests** workflow shows a red ❌ with a plain-Engli
 ## Step 6 — Run the first check by hand
 
 1. Click the **Actions** tab.
-   - If GitHub asks, click **I understand my workflows, go ahead and enable them**.
 2. On the left, click **Check availability**.
 3. Click **Run workflow**. In the **What to run** box, choose **send a Discord test message**, then click the green **Run workflow** button.
 4. After about a minute, a green ✅ should appear, along with a test message in your Discord channel.
+   - The run happens on your PC (Step 3b), so the PC must be on. If the run sits at *Queued*, see TROUBLESHOOTING.md.
+   - A red ❌ saying the webhook address is "missing or invalid" means the secret name is misspelled or the address wasn't pasted fully.
 5. Run it again, this time choosing **check now**. This does a real check and builds the dashboard.
 
 If anything shows a red ❌, click it to read the message, then see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
