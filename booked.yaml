@@ -15,4 +15,13 @@
 #    status: booked
 #    account: "Mom's account"     # optional note, do NOT put passwords here
 # =====================================================================
-reservations: []
+reservations:
+  # Backup stay booked Dec 21, 2026. Still watching for the preferred Jun 18-27 dates.
+  - site: 112
+    arrival: 2027-06-21
+    departure: 2027-07-05     # 14 nights
+    status: booked
+  - site: 117
+    arrival: 2027-06-21
+    departure: 2027-07-04     # 13 nights
+    status: booked
