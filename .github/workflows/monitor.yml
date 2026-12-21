@@ -35,7 +35,8 @@ concurrency:
 
 jobs:
   check:
-    # Runs on your PC: ReserveOhio refuses requests from GitHub's data centers.
+    # Runs on your own computer (label mohican-home): ReserveOhio refuses requests
+    # from GitHub's data centers. See docs/SETUP.md Step 3b.
     runs-on: [self-hosted, mohican-home]
     timeout-minutes: 15
     outputs:

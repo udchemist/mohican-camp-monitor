@@ -25,15 +25,29 @@ To find out what happened, first look at the **Actions** tab. Click the run with
 ## Checks stay "Queued" / the runner is offline
 
 The checks run on your PC (see SETUP.md Step 3b). If runs on the **Actions** tab
-sit at *Queued*, or **Settings → Actions → Runners** shows **home-pc** as
+sit at *Queued*, or **Settings → Actions → Runners** shows your runner as
 *Offline*:
 
 1. Make sure the PC is on, awake, and you're signed in.
-2. Start the runner by double-clicking `mohican-runner.vbs` in your Startup
-   folder (Win+R, type `shell:startup`, Enter). Nothing visible appears; refresh
-   the Runners page after a few seconds.
-3. Queued runs start by themselves once it's back. Runs queued for more than
+2. Start the runner: press Win+R, type `shell:startup`, press Enter, and
+   double-click `mohican-runner.vbs`. Nothing visible appears; refresh the
+   Runners page after a few seconds.
+3. Still offline? Run `tools\windows\setup-pc.ps1` again (SETUP.md Step 3b, part C)
+   and read what it says.
+4. Queued runs start by themselves once it's back. Runs queued for more than
    24 hours are dropped by GitHub, which is harmless.
+
+## Checks fail on the PC ("Set up Python" or "bash" errors)
+
+- **Python not found:** install Python 3.12+ from <https://www.python.org/downloads/>
+  with **Add python.exe to PATH** ticked, restart the PC, and run the check again.
+- **`bash` errors, or a message mentioning WSL:** the PC has Windows Subsystem
+  for Linux, and its `bash` is being used instead of Git's. Install Git for
+  Windows (accept the defaults). Then open **Settings → System → About →
+  Advanced system settings → Environment Variables**. Under **System
+  variables**, select **Path**, click **Edit**, and use **Move Up** to put
+  `C:\Program Files\Git\bin` above `C:\Windows\System32` (this needs an
+  administrator account). Restart the PC.
 
 ## "ReserveOhio returned HTTP 403"
 
@@ -71,7 +85,7 @@ ReserveOhio may be blocking your home connection too: pause the monitor
 - **No runs at all for a day or more:**
   - Go to **Actions** and check that the workflows aren't **disabled**. If one is, click it, then **Enable workflow**.
   - GitHub turns off schedules in repositories with no activity for 60 days. The monitor re-enables itself on every run, but if it was off long enough to stop completely, re-enable it by hand.
-- **"Workflow permissions" errors** (`Permission denied`, `403`): redo [SETUP Step 2](SETUP.md#step-2--let-the-monitor-save-its-memory).
+- **"Workflow permissions" errors** (`Permission denied`, `403`): redo [SETUP Step 2](SETUP.md#step-2--repository-settings).
 - **Release-morning watch didn't run:**
   - It only does real work on mornings when an arrival date in your range opens. On other days it exits in seconds, which is correct.
   - On release days, look for a run that lasted about an hour.

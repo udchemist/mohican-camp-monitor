@@ -1,41 +1,41 @@
 # Setup guide (no programming needed)
 
-Set aside about 30–45 minutes. You'll need:
+> **Where this copy is up to** (udchemist/mohican-camp-monitor, Dec 21, 2026)
+>
+> - ✅ Steps 1, 2, 3 and 3b are done: the repository exists, the home PC does the checks and wakes itself at 6:00 AM.
+> - ➡️ **Next: Step 4** (Discord webhook), then **Step 6** (send the test message).
+>
+> Setting up your own copy? Ignore this box and start at Step 1.
+
+Set aside about an hour. You'll need:
 
 - a **GitHub account** (free): <https://github.com/signup>
-- a computer with a web browser
-- your **Discord** server, which you already have
+- a **Discord** server where you can add webhooks
+- a **Windows PC** that can stay on, plugged in and signed in. It does the actual checking, because ReserveOhio blocks GitHub's own servers (see Step 3b).
 
-You'll do everything in the browser. Words in **bold** are buttons or menu items you click.
+Most steps happen in the browser. Words in **bold** are buttons or menu items you click.
 
 ---
 
-## Step 1 — Put the project on GitHub
+## Step 1 — Get your own copy on GitHub
 
 1. Sign in at <https://github.com>.
-2. Click the **+** in the top-right corner, then **New repository**.
-3. Fill it in:
-   - **Repository name:** `mohican-camp-monitor`
-   - Choose **Public**. This keeps it free, with unlimited checks and a free dashboard. Nothing private is stored.
-   - Leave everything else as it is, then click **Create repository**.
-4. On the next page, click the link **uploading an existing file**.
-5. Open the `mohican-camp-monitor` folder on your Desktop.
-   - Select **everything inside it** (Ctrl+A) **except** the `.venv`, `state` and `site` folders. Those are only for running it on your own computer.
-   - Drag your selection onto the GitHub page.
-   - Make sure the `.github` folder is included. It contains the automatic schedule.
-6. Scroll down and click **Commit changes**.
+2. Open the project's page: <https://github.com/udchemist/mohican-camp-monitor>.
+3. Click **Fork** (top right), then **Create fork**. Keep the name `mohican-camp-monitor`.
+   - Your copy is public. That keeps it free, with a free dashboard. Nothing private is stored in it.
+4. In your new copy, click the **Actions** tab, then **I understand my workflows, go ahead and enable them**.
+   - GitHub turns off the automatic routines in new copies until you do this.
 
-> If the upload doesn't include the `.github` folder, create the files by hand.
-> Click **Add file → Create new file**, type `.github/workflows/monitor.yml` as the name, and paste in the contents.
-> Repeat for `release-watch.yml`, `tests.yml`, and `.github/scripts/state.sh`.
+> No access to that page? Make an empty repository instead (**+** → **New repository**, name `mohican-camp-monitor`, **Public**), click **uploading an existing file**, and drag in everything from the project folder **except** `.venv`, `state` and `site`. Make sure the hidden `.github` folder is included — it holds the schedule.
 
-## Step 2 — Let the monitor save its memory
+## Step 2 — Repository settings
 
-The monitor needs permission to save its history between checks.
-
-1. In your repository, click **Settings** (top menu, gear icon).
+1. In your repository, click **Settings** (top menu; if you don't see it, it's under the **⋯** menu).
 2. In the left menu, click **Actions → General**.
-3. Scroll to **Workflow permissions**, select **Read and write permissions**, and click **Save**.
+3. Find the setting about **fork pull request workflows from outside contributors** and choose **Require approval for all external contributors**. Click **Save**.
+   - This matters: in Step 3b your own PC does the work, and this stops strangers' code from running on it.
+4. Scroll to **Workflow permissions**, select **Read and write permissions**, and click **Save**.
+   - This lets the monitor save its memory between checks.
 
 ## Step 3 — Turn on the dashboard web page
 
@@ -44,36 +44,54 @@ The monitor needs permission to save its history between checks.
 
 Nothing else is needed here. The page appears after the first check (Step 6).
 
-## Step 3b — Let your PC do the checking
+## Step 3b — Set up the PC that does the checking
 
-ReserveOhio refuses requests from GitHub's own servers (error 403), so the actual
-checking runs on **your PC**, using GitHub's official "self-hosted runner"
-program. GitHub still keeps the schedule, the memory and the dashboard.
-(This was already set up on the home PC in December 2026.)
+ReserveOhio refuses requests from GitHub's servers (error 403). So GitHub keeps
+the schedule, the memory and the dashboard, but the check itself runs on your
+PC through GitHub's official **self-hosted runner** program. Your home internet
+connection is what ReserveOhio sees.
 
-- The runner lives in `C:\Users\<you>\actions-runner` and is registered to the
-  repository as **home-pc** with the label **mohican-home**.
-- It starts hidden whenever you sign in to Windows, from the file
-  `mohican-runner.vbs` in your Startup folder (Win+R, type `shell:startup`).
-- **Your PC must be on, signed in and awake** for checks to happen — especially
-  from about 6:15 to 7:30 AM Eastern on release mornings.
-- **Wake-up task:** a Windows scheduled task called **Mohican monitor wake**
-  wakes the PC at 6:00 AM every day and keeps it awake until 7:40 AM. It only
-  works while the PC is **plugged in** (Windows doesn't allow wake-ups on
-  battery here), and it can't help if the PC is shut down or nobody is signed
-  in. To remove it, open Task Scheduler and delete that task.
-- To check it's connected: repository **Settings → Actions → Runners** should
-  show **home-pc** as *Idle* or *Active*.
-- To set it up on a different PC: in **Settings → Actions → Runners → New
-  self-hosted runner**, pick Windows, follow GitHub's commands, and when asked
-  for labels type `mohican-home`. Then put the Startup file on that PC.
-- To stop using this PC: delete `mohican-runner.vbs` from the Startup folder,
-  then remove **home-pc** under **Settings → Actions → Runners**.
+**A. Install two free programs** (skip any you already have):
 
-**Safety:** because the repository is public, the repository is set so that
-pull requests from other people can't run anything until you approve them.
-Never click **Approve and run** on a pull request from someone you don't know —
-it would run their code on your PC.
+1. **Git for Windows**: <https://git-scm.com/download/win>. Accept all the default choices.
+2. **Python** 3.12 or newer: <https://www.python.org/downloads/>. On the first screen, tick **Add python.exe to PATH**.
+3. Restart the PC.
+
+**B. Install GitHub's runner:**
+
+1. In your repository, go to **Settings → Actions → Runners**, click **New self-hosted runner**, and choose **Windows** and **x64**.
+2. Open **PowerShell**: click Start, type `PowerShell`, and open it (not as administrator). Don't change folders.
+3. GitHub's page shows commands under **Download** and **Configure**. Copy and paste them into PowerShell **one at a time**, pressing Enter after each.
+4. The last command asks some questions. Answer them like this:
+   - **runner group:** press Enter
+   - **name of runner:** type a name such as `home-pc`
+   - **additional labels:** type `mohican-home` (exactly — the routines look for this label)
+   - **work folder:** press Enter
+   - **run as service:** type `N` (Step C starts it instead)
+5. You don't need to run the `./run.cmd` command GitHub shows at the end.
+
+**C. Make it start by itself and wake up for release mornings:**
+
+1. On your repository's main page, click **Code → Download ZIP**, and unzip it.
+2. Open the unzipped folder, then `tools`, then `windows`.
+3. Right-click **setup-pc.ps1** and choose **Run with PowerShell**.
+   - If Windows asks whether to run it, choose **Open**, or type `R` (Run once) and press Enter.
+4. It finishes with **All set**, or with a list of things to fix. It:
+   - starts the runner hidden whenever you sign in to Windows (a file called `mohican-runner.vbs` in your Startup folder),
+   - creates the **Mohican monitor wake** task, which wakes the PC at 6:00 AM every day and keeps it awake until 7:40 AM,
+   - checks that Git and Python are installed.
+
+**D. Check it worked:** in **Settings → Actions → Runners**, your runner should show as **Idle**.
+
+**Keeping it running:**
+
+- The PC must be **on, plugged in and signed in** (locking the screen is fine). This matters most from about 6:15 to 7:30 AM Eastern on release mornings.
+- The 6:00 AM wake-up only works when plugged in, and can't start a PC that is shut down.
+- If the PC was off, checks simply wait until it's back on.
+
+**To stop using a PC:** delete `mohican-runner.vbs` from its Startup folder (Win+R, type `shell:startup`, Enter), delete the **Mohican monitor wake** task in Task Scheduler, and remove the runner under **Settings → Actions → Runners**.
+
+**Safety:** never click **Approve and run** on a pull request from someone you don't know. It would run their code on your PC.
 
 ## Step 4 — Create the Discord webhook and store it safely
 
