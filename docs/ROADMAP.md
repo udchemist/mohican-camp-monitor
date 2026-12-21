@@ -20,19 +20,20 @@
 - **Alerts wait for Discord.** Alerts found before Discord was set up are kept and sent once it works, instead of being counted as sent.
 - **Manual "check now" always runs**, even during a release-morning watch.
 - Setup guide rewritten so anyone can follow it (fork, PC setup, Discord).
-- 82 automated tests, including real ReserveOhio data captured on 2026-12-20.
+- **Booking help in alerts:** every alert says how to book and names each site the way ReserveOhio lists it.
+- 83 automated tests, including real ReserveOhio data captured on 2026-12-20.
 
 ## Next (small, worth doing)
 
-1. **Confirm the release time.** After the first few release mornings, read the "Observed window openings" table on the dashboard. If the window opens at a time other than ~7:00 AM, adjust `release_watch.start` / `end` in `config.yaml`.
+1. ~~**Confirm the release time.**~~ **Done:** 7:00 AM Eastern, confirmed by ReserveOhio by phone, Dec 21, 2026. The dashboard's "Observed window openings" table keeps measuring it in case it changes.
 2. **Answers from ReserveOhio.** Call (866) 644-6727 and ask these questions, then record the answers in `docs/PHASE1-RESEARCH-AND-PLAN.md` §2.3:
    - Can one account hold reservations for several sites on the same dates?
    - Is there a limit on how many sites one account can hold?
    - Can one person book sites for the other families in the group?
    - What is the "pass" that ReserveOhio's website says is required to reserve a campsite?
-   - Exactly what time do new dates open each day?
+   - ~~Exactly what time do new dates open each day?~~ 7:00 AM Eastern (confirmed Dec 21, 2026).
 3. **Price on alerts.** The availability data has no prices. Showing nightly rates would take one extra request per site type. This is low priority, since the price appears on ReserveOhio when you book.
-4. **More precise booking links.** Today's link opens the Mohican Campground page; you then pick the site and dates. A link that opens a specific site with the dates pre-filled would need ReserveOhio's page format checked in more detail.
+4. ~~**More precise booking links.**~~ **Checked Dec 21, 2026: not possible.** ReserveOhio's links only name the park and campground (`#!park/106/515`); it ignores and removes any dates or site in the link, and keeps your chosen dates in the browser instead. So alerts now spell out the booking steps and give each site's name exactly as ReserveOhio's Site List shows it (e.g. *Campsite Electric #020*).
 
 ## Later (optional)
 

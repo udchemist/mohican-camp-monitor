@@ -55,8 +55,8 @@ monitoring:
   # check for this many hours (the PC doing the checks may be off or asleep).
   # A reminder follows once a day while it stays offline.
   offline_alert_hours: 3
-  # Release mornings: new arrival dates open 6 months ahead, reportedly
-  # around 7:00 AM Eastern. The monitor watches closely in this window.
+  # Release mornings: new arrival dates open 6 months ahead at 7:00 AM
+  # Eastern (confirmed by ReserveOhio by phone, Dec 21, 2026). The monitor watches closely in this window.
   release_watch:
     enabled: true
     start: "06:50"         # Eastern time

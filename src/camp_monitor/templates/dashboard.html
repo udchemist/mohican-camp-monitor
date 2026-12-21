@@ -67,6 +67,7 @@
     <div class="stat"><span class="muted small">Qualifying sites watched</span><b>{{ eligible_count if has_data else '—' }}</b></div>
   </div>
   <p style="margin:12px 0 0"><a class="btn" href="{{ booking_url }}" target="_blank" rel="noopener">Open Mohican Campground on ReserveOhio ↗</a></p>
+  <p class="small muted" style="margin:6px 0 0">ReserveOhio's links can't pre-fill dates or a site. After opening it: set your dates in the date box at the top, then find the site in the Site List — site 20 is listed as <i>Campsite Electric #020</i>, site 33 as <i>Campsite Full Hookup #033</i>.</p>
   <p class="legend small muted" style="margin-top:10px">
     <span><span class="badge b-complete">FULL GROUP</span> {{ cfg.desired_sites }} sites</span>
     <span><span class="badge b-complete-min">GROUP OF {{ cfg.minimum_full_group }}</span></span>
@@ -168,7 +169,7 @@
 
 <section>
   <h2>📅 Release calendar</h2>
-  <p class="small muted">Each arrival date becomes bookable 6 months earlier (Eastern time, reportedly ~7:00 AM). Once an arrival is open you can book up to 14 nights.</p>
+  <p class="small muted">Each arrival date becomes bookable 6 months earlier (at 7:00 AM Eastern). Once an arrival is open you can book up to 14 nights.</p>
   <details {% if next_release %}open{% endif %}><summary>Arrival dates and when they open</summary>
   <table>
     <tr><th>Opens on</th><th>Arrival date</th><th>Status</th></tr>

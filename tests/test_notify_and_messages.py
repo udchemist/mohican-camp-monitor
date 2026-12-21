@@ -1,4 +1,5 @@
 import datetime as dt
+from pathlib import Path
 
 import pytest
 
@@ -115,3 +116,14 @@ def test_group_alert_collapses_overlapping_dates_with_same_sites(cfg, book):
     assert g.count("Best 3: sites 20, 22, 24") == 1          # one entry, not one per date range
     assert "Same sites also work for:" in g
     assert "PREFERRED" in g
+
+
+def test_alerts_name_sites_the_way_reserveohio_lists_them():
+    """ReserveOhio links can't pre-fill site/dates, so alerts give the Site List name."""
+    from camp_monitor.messages import how_to_book, ro_name
+    from camp_monitor.sites import load_sites
+    book = load_sites(Path(__file__).resolve().parents[1] / "data" / "sites.csv", 35)
+    assert ro_name(book, 20) == "Campsite Electric #020"
+    assert ro_name(book, 33) == "Campsite Full Hookup #033"
+    line = how_to_book(book, [20, 33], "Fri Jun 18 → Sun Jun 27 (9 nights)")
+    assert "*Campsite Electric #020*" in line and "Jun 18" in line and "Site List" in line

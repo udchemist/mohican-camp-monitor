@@ -45,6 +45,20 @@ def nearest_text(cfg: Config, book: SiteBook, analysis: Analysis, site: int, r) 
     return f"Also free these dates: {len(others)} other site(s); nearest {', '.join(bits)}."
 
 
+def ro_name(book: SiteBook, site: int) -> str:
+    """How ReserveOhio's Site List shows a site, e.g. 'Campsite Electric #020'."""
+    info = book.get(site)
+    return f"{info.type} #{info.label}" if info and info.label else f"#{site:03d}"
+
+
+def how_to_book(book: SiteBook, sites, dates: str | None = None) -> str:
+    """ReserveOhio's links can't pre-fill dates or a site, so spell out the clicks."""
+    names = ", ".join(f"*{ro_name(book, s)}*" for s in list(sites)[:5])
+    when = f"**{dates}**" if dates else "the dates"
+    return (f"📝 **To book:** open the link → set {when} in the date box at the top → "
+            f"find {names} in the Site List.")
+
+
 def build_messages(cfg: Config, book: SiteBook, analysis: Analysis, plan: Plan, type_of,
                    now: dt.datetime, header_note: str | None = None) -> list[Message]:
     msgs: list[Message] = []
@@ -78,6 +92,9 @@ def build_messages(cfg: Config, book: SiteBook, analysis: Analysis, plan: Plan, 
             lines.append("")
         if len(merged) > cap:
             lines.append(f"…and {len(merged) - cap} more group options — see the dashboard.")
+        top = list(merged.values())[0][0][0]
+        if top.best:
+            lines.append(how_to_book(book, top.best.sites, _rng(top.range)))
         complete = any(g.total >= cfg.minimum_full_group for g, *_ in groups)
         title = "🏕️ Group opportunity" + (" — enough sites for a full group!" if complete else " update (partial group)")
         msgs.append(Message(title, lines, url, GOLD if complete else BLUE, footer))
@@ -95,7 +112,7 @@ def build_messages(cfg: Config, book: SiteBook, analysis: Analysis, plan: Plan, 
             pref = f"  {STAR} **PREFERRED DATES**" if any(is_preferred(cfg, s.range) for s in stays) else ""
             back = " · 🔁 available again" if any(s.key in plan.singles_back for s in stays) else ""
             lines.append(f"**Site {site}** · {type_of(site)}{area}{pref}{back}")
-            lines.append(f"Whole stay, one site: {_rng(best.range)}")
+            lines.append(f"Whole stay, one site: {_rng(best.range)} · listed as *{ro_name(book, site)}*")
             if len(stays) > 1:
                 others = ", ".join(f"{_d(s.range.arrival)}→{_d(s.range.departure)}" for s in stays[1:4])
                 more = f" (+{len(stays) - 4} more)" if len(stays) > 4 else ""
@@ -104,6 +121,7 @@ def build_messages(cfg: Config, book: SiteBook, analysis: Analysis, plan: Plan, 
             lines.append("")
         if len(per_site) > cap:
             lines.append(f"…and {len(per_site) - cap} more sites — see the dashboard.")
+        lines.append(how_to_book(book, list(per_site)[:3]))
         msgs.append(Message(f"✅ {len(per_site)} campsite(s) newly available", lines, url, GREEN, footer))
 
     # ---------------- split stays
@@ -115,12 +133,15 @@ def build_messages(cfg: Config, book: SiteBook, analysis: Analysis, plan: Plan, 
             lines.append(f"Continuous stay, {it.moves} move(s), {len(it.segments)} separate reservations, no gaps:")
             for i, s in enumerate(it.segments):
                 lines.append(f"  {i + 1}. Site {s.site} ({type_of(s.site)}): {_d(s.start)} → {_d(s.end)} "
-                             f"({s.nights} night{'s' if s.nights != 1 else ''}) — covers part of the stay")
+                             f"({s.nights} night{'s' if s.nights != 1 else ''}) — book as its own "
+                             f"reservation: *{ro_name(book, s.site)}*")
             moves = [f"move on {_d(b.start)}" for b in it.segments[1:]]
             lines.append(f"  ↪ {', '.join(moves)}; sites ~{it.move_distance_m:.0f} m apart")
             lines.append("")
         if len(plan.splits) > cap:
             lines.append(f"…and {len(plan.splits) - cap} more — see the dashboard.")
+        lines.append("📝 **To book:** make one reservation per numbered line — for each, set that line's "
+                     "dates in the date box, then find that site in the Site List.")
         msgs.append(Message("🔀 Stay possible with a campsite change", lines, url, ORANGE, footer))
 
     # ---------------- gone
@@ -175,7 +196,7 @@ def reminder_message(cfg: Config, releases: list[Release], tomorrow: dt.date) ->
         pref = f" {STAR} includes your PREFERRED stay" if r.preferred else ""
         lines.append(f"Arrival **{_d(r.arrival)}** opens{pref}: {stays}")
     lines.append("")
-    lines.append("Reportedly opens around **7:00 AM Eastern**. Be logged in to ReserveOhio a few minutes "
+    lines.append("Opens at **7:00 AM Eastern**. Be logged in to ReserveOhio a few minutes "
                  "early — sites go in seconds. The monitor will also watch and post what's free.")
     return Message(f"⏰ Tomorrow ({_d(tomorrow)}): new dates open", lines, cfg.booking_url, GOLD)
 

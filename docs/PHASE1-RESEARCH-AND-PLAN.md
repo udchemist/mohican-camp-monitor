@@ -105,7 +105,7 @@ Automated *booking* is different. It would require storing your passwords, drivi
 |---|---|
 | Booking window | **6 months ahead, to the calendar day, based on ARRIVAL date** [VERIFIED live: today 2026-12-20, the system's last bookable arrival = 2027-06-20] |
 | Time zone | Eastern [VERIFIED — the system reports "Eastern Standard Time"] |
-| Release time of day | **7:00 AM ET** [SOURCE — several third-party guides; **not** confirmed by ODNR]. The monitor will **measure the real time** by logging exactly when the window advances each morning. |
+| Release time of day | **7:00 AM ET** [SOURCE — several third-party guides; **confirmed by ReserveOhio by phone, Dec 21, 2026**]. The monitor will **measure the real time** by logging exactly when the window advances each morning. |
 | All sites released simultaneously? | **[ASSUMPTION: yes]** — the window is set facility-wide (one `FutureBookingEnds` date for all units). |
 | Up to 14 consecutive nights | **Yes** [VERIFIED] |
 

@@ -129,7 +129,7 @@ It also keeps the most recent 600 changes (shown on the dashboard), and the bigg
 
 ## Release mornings
 
-Each arrival date opens 6 months earlier. The time is reportedly 7:00 AM Eastern; ODNR doesn't publish it, so the monitor **measures it**. The dashboard's "Observed window openings" table shows when the window moved.
+Each arrival date opens 6 months earlier. The time is 7:00 AM Eastern (confirmed by ReserveOhio by phone, Dec 21, 2026). The monitor still **measures it**, in case it ever changes. The dashboard's "Observed window openings" table shows when the window moved.
 
 On release days:
 - GitHub starts the watch between about 5:15 and 6:35 AM Eastern.

@@ -1,5 +1,5 @@
 # Release-morning watch.
-# New arrival dates open 6 months ahead, reportedly at 7:00 AM Eastern.
+# New arrival dates open 6 months ahead, at 7:00 AM Eastern.
 # GitHub's timer can start runs late, so this starts EARLY (several tries
 # between ~5:15 and ~6:35 AM Eastern), waits inside the job until 6:50 AM,
 # then checks every minute until 7:30 AM (times are set in config.yaml).

@@ -3,7 +3,7 @@
 Verified (live ReserveOhio data, 2026-12-20): the booking window ends exactly
 6 calendar months ahead, and it limits the ARRIVAL date only — once an arrival
 date is open you can book up to 14 nights, even past the window edge.
-Release time of day is reported by third parties as 7:00 AM Eastern; the
+Release time of day is 7:00 AM Eastern (confirmed by ReserveOhio by phone, Dec 21, 2026); the
 monitor records the actual time it observes on release mornings.
 """
 from __future__ import annotations
