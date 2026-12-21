@@ -77,7 +77,7 @@ Each site returns a per-night "slice" with `IsFree`, `IsBlocked`, `ReservationId
 | CAPTCHA / bot protection on availability data? | None observed [VERIFIED]. The website's HTML contains a hidden CAPTCHA field that may activate during checkout [VERIFIED, behavior unknown]. |
 | Max stay | **14 nights in any 30-day period** [VERIFIED — Ohio Admin. Code 1501:46-9-03.1, campground rules sheet, and the live data's `MaximumStay: 14`] |
 | Multiple accounts | **OAC 1501:46-9-03.1 prohibits creating multiple profiles or altering reservation info to get around the 14-night limit.** Violators can have accounts restricted or suspended. [VERIFIED] |
-| Can one account book several sites? | **[UNRESOLVED]** Not stated in anything I could read. |
+| Can one account book several sites? | **Apparently yes.** ReserveOhio phone agent (Dec 21, 2026): she does not see a site limit per account. [VERBAL — not in writing; the 14-nights-per-30-days rule and the no-subleasing rule still apply] |
 | Subleasing / transferring a site | Prohibited (OAC 1501:46-9-08) [VERIFIED]. That matters if one person books sites for other families. |
 | Occupancy | 6 people, 2 vehicles per site [VERIFIED] |
 | "You must have a pass to reserve a campsite" | A pop-up on ReserveOhio says this [VERIFIED text]. **[UNRESOLVED]** what pass. This may be new for 2026 and could add a step or cost at checkout. |
@@ -88,6 +88,8 @@ Each site returns a per-night "slice" with `IsFree`, `IsBlocked`, `ReservationId
 3. Can I book sites for other families in my group, or must each be booked by someone staying there?
 4. What is the "pass" required to reserve a campsite?
 5. Exactly what time do new dates open each day?
+
+**Answers so far (phone, Dec 21, 2026):** (1)–(2) no per-account site limit that the agent could see; (5) 7:00 AM Eastern. Still open: (3) booking for other families, (4) the "pass".
 
 ### 2.4 Policy on automated access
 

@@ -27,8 +27,7 @@
 
 1. ~~**Confirm the release time.**~~ **Done:** 7:00 AM Eastern, confirmed by ReserveOhio by phone, Dec 21, 2026. The dashboard's "Observed window openings" table keeps measuring it in case it changes.
 2. **Answers from ReserveOhio.** Call (866) 644-6727 and ask these questions, then record the answers in `docs/PHASE1-RESEARCH-AND-PLAN.md` §2.3:
-   - Can one account hold reservations for several sites on the same dates?
-   - Is there a limit on how many sites one account can hold?
+   - ~~Can one account hold reservations for several sites on the same dates? Is there a limit?~~ The agent saw no per-account site limit (phone, Dec 21, 2026; verbal only).
    - Can one person book sites for the other families in the group?
    - What is the "pass" that ReserveOhio's website says is required to reserve a campsite?
    - ~~Exactly what time do new dates open each day?~~ 7:00 AM Eastern (confirmed Dec 21, 2026).
