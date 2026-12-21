@@ -343,6 +343,58 @@ def group_rank_key(cfg: Config, g: GroupResult):
     return (-min(g.total, cfg.desired_sites), -g.range.nights, prox, date_rank_key(cfg, g.range))
 
 
+# ---------------------------------------------------------------- backup watch
+
+@dataclass
+class BackupCandidate:
+    site: int
+    range: DateRange
+    nearest: int | None          # which of your held sites it's closest to
+    distance_m: float | None
+    adjacent: bool
+
+    @property
+    def key(self) -> str:
+        return f"backup:{self.site}:{self.range.key}"
+
+
+@dataclass
+class BackupResult:
+    range: DateRange
+    near_sites: list[int]
+    candidates: list[BackupCandidate]          # nearest first
+    best_add: list[int]                        # nearest sites to fill the group
+    proximity: Proximity | None                # of near_sites + best_add
+    needed_for: dict[int, int]                 # group size -> sites still missing
+
+
+def backup_watch(ctx: Context) -> BackupResult | None:
+    """Sites free for the whole backup stay, nearest to the sites you hold first."""
+    bw = ctx.cfg.backup_watch
+    if bw is None:
+        return None
+    r = DateRange(bw.arrival, bw.departure)
+    near = list(bw.near_sites)
+    cands = []
+    for site in sorted(ctx.eligible):
+        if site in near or not ctx.segment_ok(site, r.arrival, r.departure):
+            continue
+        best = None
+        for h in near:
+            d = ctx.book.distance(site, h)
+            if d is not None and (best is None or d < best[1]):
+                best = (h, d)
+        adjacent = any(ctx.book.adjacency(site, h)[0] for h in near)
+        cands.append(BackupCandidate(site, r, best[0] if best else None, best[1] if best else None, adjacent))
+    cands.sort(key=lambda c: (not c.adjacent, c.distance_m if c.distance_m is not None else 1e9, c.site))
+    want = max(0, ctx.cfg.desired_sites - len(near))
+    best_add = [c.site for c in cands[:want]]
+    prox = group_proximity(ctx.book, near + best_add, ctx.cfg.walking_meters) if best_add else None
+    have = len(near) + len(cands)
+    needed = {n: max(0, n - have) for n in sorted({ctx.cfg.minimum_full_group, ctx.cfg.desired_sites})}
+    return BackupResult(r, near, cands, best_add, prox, needed)
+
+
 # ---------------------------------------------------------------- everything at once
 
 @dataclass
@@ -353,6 +405,7 @@ class Analysis:
     groups: list[GroupResult]
     window_edge: dt.date
     eligible_count: int
+    backup: BackupResult | None = None
 
     def single_stays_ranked(self, cfg: Config) -> list[Stay]:
         stays = [Stay(s, r) for r, sites in self.singles.items() for s in sites]
@@ -375,4 +428,5 @@ def analyze(cfg: Config, snap: Snapshot, book: SiteBook, bookings: list[Booking]
                 itins.append(it)
         itins.sort(key=lambda i: (date_rank_key(cfg, i.range), i.moves, i.move_distance_m))
     groups = group_results(ctx, singles, ranges)
-    return Analysis(ranges, singles, itins, groups, snap.last_bookable_arrival, len(ctx.eligible))
+    return Analysis(ranges, singles, itins, groups, snap.last_bookable_arrival, len(ctx.eligible),
+                    backup_watch(ctx))

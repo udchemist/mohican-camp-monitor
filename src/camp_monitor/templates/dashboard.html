@@ -153,6 +153,23 @@
   </table>
   {% else %}<p class="muted">None right now.</p>{% endif %}
 </section>
+{% if backup %}
+<section>
+  <h2>🛟 Backup dates: {{ backup.dates }} <span class="muted small">({{ backup.nights }} nights, near sites {{ backup.near }})</span></h2>
+  <p class="small muted">A separate watch for your backup stay: every qualifying site free for the whole stay, nearest to the sites you hold first. Change or turn it off under <code>backup_watch</code> in config.yaml.</p>
+  {% if backup.rows %}
+  <p>{% if backup.best %}Nearest to add: <b>{{ backup.best }}</b> → group of {{ backup.size }}{% if backup.prox %} ({{ backup.prox }}){% endif %}.{% endif %}
+     {% if backup.missing %}<span class="muted">Still needs {{ backup.missing }} sites.</span>{% endif %}</p>
+  <table>
+    <tr><th>Site</th><th>Type</th><th>How close</th><th class="hide-sm">Area</th><th class="hide-sm">First seen</th></tr>
+    {% for r in backup.rows %}
+    <tr class="{{ 'prefrow' if r.best }}"><td><b>{{ r.site }}</b>{% if r.best %} ⭐{% endif %}</td><td>{{ r.type }}</td>
+      <td>{{ r.dist }}{% if r.adjacent %} · <b>adjacent</b>{% endif %}</td><td class="hide-sm small">{{ r.area }}</td><td class="hide-sm small">{{ r.first_seen }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No qualifying site is free for the whole stay right now.{% if backup.missing %} Needs {{ backup.missing }} sites.{% endif %}</p>{% endif %}
+</section>
+{% endif %}
 {% else %}
 <section><p>No successful check yet. If this persists, see TROUBLESHOOTING.md.</p></section>
 {% endif %}

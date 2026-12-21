@@ -21,7 +21,8 @@
 - **Manual "check now" always runs**, even during a release-morning watch.
 - Setup guide rewritten so anyone can follow it (fork, PC setup, Discord).
 - **Booking help in alerts:** every alert says how to book and names each site the way ReserveOhio lists it.
-- 83 automated tests, including real ReserveOhio data captured on 2026-12-20.
+- **Backup watch:** a separate search for the backup stay (Jun 21 → Jul 4) near the sites already booked (112, 117), with its own 🛟 alerts and dashboard section.
+- 91 automated tests, including real ReserveOhio data captured on 2026-12-20.
 
 ## Next (small, worth doing)
 

@@ -83,6 +83,13 @@ def _revert(state: State, plan: Plan, before: dict) -> None:
             gs.last_notified = before.get(key)
     for o in plan.gone:
         o.gone_notified = False
+    for c in plan.backup_new:
+        o = state.backup_sites.get(c.key)
+        if o:
+            o.needs_notify = True
+            o.last_notified = before.get(c.key)
+    for o in plan.backup_gone:
+        o.gone_notified = False
 
 
 def run_check(paths: Paths, notifier: Notifier | None, client: ReserveOhioClient | None = None,
@@ -155,6 +162,7 @@ def run_check(paths: Paths, notifier: Notifier | None, client: ReserveOhioClient
     type_of = _type_of_factory(book, snap)
     before = {k: o.last_notified for k, o in state.opportunities.items()}
     before.update({k: g.last_notified for k, g in state.group_ranges.items()})
+    before.update({k: o.last_notified for k, o in state.backup_sites.items()})
     plan = update(state, cfg, analysis, book, now, type_of)
     to_send = M.build_messages(cfg, book, analysis, plan, type_of, now, header)
     if header and not to_send:

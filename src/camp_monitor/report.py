@@ -112,6 +112,21 @@ def build_context(cfg: Config, book: SiteBook, analysis: Analysis | None, state:
         })
     ctx["singles"] = sorted(rows, key=lambda r: (r["dist"], -r["nights"], r["site"]))
     ctx["splits"] = [_split_row(cfg, it, type_of) for it in analysis.itineraries[:40]]
+    b = analysis.backup
+    if b:
+        ctx["backup"] = {
+            "dates": f"{_d(b.range.arrival)} → {_d(b.range.departure)}", "nights": b.range.nights,
+            "near": ", ".join(map(str, b.near_sites)),
+            "rows": [{"site": c.site, "type": type_of(c.site), "area": _area(book, c.site),
+                      "dist": f"{c.distance_m:.0f} m from {c.nearest}" if c.distance_m is not None else "—",
+                      "adjacent": c.adjacent, "best": c.site in b.best_add,
+                      "first_seen": _et(state.backup_sites[c.key].first_seen if c.key in state.backup_sites else None)}
+                     for c in b.candidates],
+            "best": ", ".join(map(str, b.best_add)),
+            "prox": b.proximity.label if b.proximity else "",
+            "size": len(b.near_sites) + len(b.best_add),
+            "missing": ", ".join(f"{n} more for {k}" for k, n in b.needed_for.items() if n),
+        }
     return ctx
 
 

@@ -210,6 +210,12 @@ In `config.yaml`, change `check_interval_minutes`. The smallest allowed value is
 
 Go to **Actions → Check availability**, click **···**, then **Disable workflow**. Do the same for **Release-morning watch** and **Offline warning** (otherwise it will report the monitor as offline). Use **Enable workflow** to turn them back on.
 
+### Backup watch (🛟 alerts)
+
+`backup_watch` in `config.yaml` watches one fixed stay near sites you already
+hold (now Jun 21 → Jul 4, near 112 and 117). To change the dates or sites, edit
+`arrival`, `departure` and `near_sites`; to stop it, set `enabled: false`.
+
 ### If you get "Campsite monitor is offline"
 
 The PC that does the checks has gone quiet for 3 hours or more. Turn it on, plug it in and sign in; the next check posts "back online". See TROUBLESHOOTING.md, "Checks stay Queued / the runner is offline". To change the 3 hours, edit `offline_alert_hours` in `config.yaml`.

@@ -12,6 +12,7 @@ It **never books anything by itself**. When it finds something, you book it on R
   - **Single-site stays:** 7–9 nights at one site, arriving June 11 or later and leaving by July 31.
   - **Continuous stays with a campsite change:** for example, site 20 for June 18–22, then site 24 for June 22–27. These have no gaps, and every move is clearly marked.
   - **Group options:** 5 sites (or at least 4) for the same dates, as close together as possible. Partial groups of 1–3 sites are also shown, so you can build a group over time.
+- **Backup watch.** A separate search for one fixed stay (now: Jun 21 → Jul 4, near your sites 112 and 117). It lists every qualifying site free for that whole stay, nearest first, so the rest of the group can join. It has its own alerts (🛟) and dashboard section, and doesn't change the main search.
 - **Puts your preferred stay first.** June 18–27 is highlighted everywhere.
 - **Doesn't repeat itself.** Unchanged availability is never re-announced, and the same opportunity is announced at most once per hour.
 - **Warns you if it stops.** The checks run on your PC; if there's been no successful check for 3 hours (PC off, asleep or signed out), a separate routine on GitHub's servers posts "Campsite monitor is offline" to Discord, then a reminder once a day until it's back.

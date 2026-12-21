@@ -66,6 +66,7 @@ class State:
     reminders_sent: list[str] = field(default_factory=list)
     opportunities: dict[str, Opportunity] = field(default_factory=dict)
     group_ranges: dict[str, GroupRangeState] = field(default_factory=dict)
+    backup_sites: dict[str, Opportunity] = field(default_factory=dict)   # backup watch
     events: list[dict] = field(default_factory=list)
     previous_success: str | None = None
 
@@ -76,10 +77,11 @@ class State:
         if not p.exists():
             return cls()
         raw = json.loads(p.read_text(encoding="utf-8"))
-        st = cls(**{k: v for k, v in raw.items() if k not in ("opportunities", "group_ranges")
+        st = cls(**{k: v for k, v in raw.items() if k not in ("opportunities", "group_ranges", "backup_sites")
                     and k in cls.__dataclass_fields__})
         st.opportunities = {k: Opportunity(**v) for k, v in raw.get("opportunities", {}).items()}
         st.group_ranges = {k: GroupRangeState(**v) for k, v in raw.get("group_ranges", {}).items()}
+        st.backup_sites = {k: Opportunity(**v) for k, v in raw.get("backup_sites", {}).items()}
         return st
 
     def save(self, path: str | Path) -> None:
@@ -88,6 +90,7 @@ class State:
         data = {k: getattr(self, k) for k in self.__dataclass_fields__}
         data["opportunities"] = {k: vars(v) for k, v in self.opportunities.items()}
         data["group_ranges"] = {k: vars(v) for k, v in self.group_ranges.items()}
+        data["backup_sites"] = {k: vars(v) for k, v in self.backup_sites.items()}
         tmp = p.with_suffix(".tmp")
         tmp.write_text(json.dumps(data, indent=1, sort_keys=True), encoding="utf-8")
         tmp.replace(p)
@@ -136,6 +139,10 @@ class State:
                 del self.opportunities[k]
             elif not o.available and o.gone_at and _parse(o.gone_at) < cutoff:
                 del self.opportunities[k]
+        for k in list(self.backup_sites):
+            o = self.backup_sites[k]
+            if o.departure and dt.date.fromisoformat(o.departure) < today:
+                del self.backup_sites[k]
 
 
 iso = _iso

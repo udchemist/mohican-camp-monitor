@@ -60,6 +60,37 @@ def how_to_book(book: SiteBook, sites, dates: str | None = None) -> str:
             f"**occupant name** to whoever is staying at that site.")
 
 
+def backup_message(cfg: Config, book: SiteBook, res, plan: Plan, type_of, url, footer) -> Message:
+    held = ", ".join(str(s) for s in res.near_sites)
+    lines = [f"**{_rng(res.range)}** — your backup stay (you hold site{'s' if len(res.near_sites) > 1 else ''} {held})", ""]
+    new = sorted(plan.backup_new, key=lambda c: (not c.adjacent, c.distance_m if c.distance_m is not None else 1e9))
+    for c in new[:cfg.max_items_per_message]:
+        info = book.get(c.site)
+        area = f" · Area {info.area}" if info else ""
+        if c.distance_m is not None:
+            where = f"{c.distance_m:.0f} m from {c.nearest}" + (" (adjacent)" if c.adjacent else "")
+        else:
+            where = "distance unknown"
+        back = " · 🔁 available again" if c.key in plan.backup_back else ""
+        lines.append(f"**Site {c.site}** · {type_of(c.site)}{area} · {where}{back} · listed as *{ro_name(book, c.site)}*")
+    if len(new) > cfg.max_items_per_message:
+        lines.append(f"…and {len(new) - cfg.max_items_per_message} more — see the dashboard.")
+    lines.append("")
+    total_free = len(res.candidates)
+    lines.append(f"Free for the whole stay right now: {total_free} site(s).")
+    if res.best_add:
+        size = len(res.near_sites) + len(res.best_add)
+        label = f" — {res.proximity.label}" if res.proximity else ""
+        lines.append(f"Nearest to add: site{'s' if len(res.best_add) > 1 else ''} "
+                     f"{', '.join(str(s) for s in res.best_add)} → group of {size}{label}.")
+    missing = [f"{n} more for {k}" for k, n in res.needed_for.items() if n]
+    if missing:
+        lines.append("Still needs " + ", ".join(missing) + " sites.")
+    lines.append(how_to_book(book, [c.site for c in new[:3]], _rng(res.range)))
+    title = f"🛟 Backup dates: {len(new)} site(s) free near {held}"
+    return Message(title, lines, url, BLUE, footer)
+
+
 def build_messages(cfg: Config, book: SiteBook, analysis: Analysis, plan: Plan, type_of,
                    now: dt.datetime, header_note: str | None = None) -> list[Message]:
     msgs: list[Message] = []
@@ -146,9 +177,14 @@ def build_messages(cfg: Config, book: SiteBook, analysis: Analysis, plan: Plan, 
                      "**occupant name** to whoever is staying there.")
         msgs.append(Message("🔀 Stay possible with a campsite change", lines, url, ORANGE, footer))
 
+    # ---------------- backup watch (separate fixed stay near sites you hold)
+    if plan.backup_new and analysis.backup:
+        msgs.append(backup_message(cfg, book, analysis.backup, plan, type_of, url, footer))
+
     # ---------------- gone
-    if plan.gone or gone_ranges:
+    if plan.gone or gone_ranges or plan.backup_gone:
         lines = [f"• {o.summary}" for o in plan.gone[:cap]]
+        lines += [f"• {o.summary}" for o in plan.backup_gone[:cap]]
         if len(plan.gone) > cap:
             lines.append(f"…and {len(plan.gone) - cap} more")
         for _, key, prev, _max in gone_ranges[:cap]:

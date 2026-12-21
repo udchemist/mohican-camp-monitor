@@ -101,6 +101,24 @@ Rules:
 - Unchanged availability is **never** re-announced.
 - Each update lists up to `max_items_per_message` items (default 12). The dashboard shows everything.
 
+## Backup watch
+
+A second, separate search set under `backup_watch` in `config.yaml`: one fixed
+stay (`arrival` → `departure`) and the sites you already hold (`near_sites`).
+
+- It lists every qualifying site (same types and exclusions as the main search)
+  that can be booked as **one reservation for the whole stay** right now.
+- Sites are ranked: next to one of yours first, then by distance to the nearest
+  one of yours. "Nearest to add" picks enough to reach `desired_sites`.
+- Alerts (🛟 **Backup dates**) follow the same rules as everything else: new or
+  back → announced, unchanged → never repeated, at most once an hour per site,
+  and a "no longer available" note if one you were told about disappears.
+- Its history is kept apart from the main search. Changing its dates simply
+  starts a fresh list.
+- It doesn't change the main search. A site free for the backup stay may also
+  show up as a normal 7–9 night stay in the main alerts.
+- To turn it off, set `enabled: false`.
+
 ## Offline warning
 
 The checks run on your PC, so if the PC is off, asleep or signed out, they

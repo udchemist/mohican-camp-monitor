@@ -22,6 +22,18 @@ class ReleaseWatch:
 
 
 @dataclass(frozen=True)
+class BackupWatch:
+    """Extra watch: sites free for one fixed stay, nearest to sites you already hold."""
+    arrival: dt.date
+    departure: dt.date
+    near_sites: tuple[int, ...]
+
+    @property
+    def nights(self) -> int:
+        return (self.departure - self.arrival).days
+
+
+@dataclass(frozen=True)
 class Config:
     campground_name: str
     park_id: int
@@ -49,6 +61,7 @@ class Config:
     max_items_per_message: int = 12
     notify_when_gone: bool = True
     reservation_mode: str = "prepare_only"
+    backup_watch: BackupWatch | None = None
 
     @property
     def preferred_nights(self) -> int:
@@ -176,9 +189,25 @@ def parse_config(raw: dict) -> Config:
         ),
         notify_when_gone=bool(_get(raw, "notifications.notify_when_gone", True)),
         reservation_mode=str(_get(raw, "reservations.mode", "prepare_only")),
+        backup_watch=_backup_watch(raw.get("backup_watch")),
     )
     _check(cfg)
     return cfg
+
+
+def _backup_watch(raw) -> BackupWatch | None:
+    if not raw or not isinstance(raw, dict) or not raw.get("enabled", True):
+        return None
+    a = _date(raw.get("arrival"), "backup_watch.arrival")
+    d = _date(raw.get("departure"), "backup_watch.departure")
+    if d <= a:
+        raise ConfigError("config.yaml: backup_watch 'departure' must be after 'arrival'.")
+    if (d - a).days > 14:
+        raise ConfigError("config.yaml: backup_watch can be at most 14 nights (ReserveOhio's limit).")
+    near = raw.get("near_sites") or []
+    if not isinstance(near, list) or not near:
+        raise ConfigError("config.yaml: backup_watch 'near_sites' must list the sites you already hold, e.g. [112, 117].")
+    return BackupWatch(a, d, tuple(_int(s, "backup_watch.near_sites", 1) for s in near))
 
 
 def _check(c: Config) -> None:

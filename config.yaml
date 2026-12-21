@@ -63,6 +63,17 @@ monitoring:
     end: "07:30"
     poll_seconds: 60
 
+# Backup watch: a second, separate search for ONE fixed stay, listing every
+# qualifying site free for all of it, nearest to sites you already hold.
+# Used for the backup stay at sites 112/117 so the rest of the group can join.
+# Your main search above (preferred Jun 18-27, 7-9 nights) is not affected.
+# To turn it off, set enabled: false.
+backup_watch:
+  enabled: true
+  arrival: 2027-06-21
+  departure: 2027-07-04     # the date everyone leaves (117 leaves Jul 4, 112 Jul 5)
+  near_sites: [112, 117]
+
 notifications:
   discord:
     enabled: true          # the webhook address goes in GitHub Secrets, NOT here
