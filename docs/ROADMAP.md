@@ -26,10 +26,10 @@
 ## Next (small, worth doing)
 
 1. ~~**Confirm the release time.**~~ **Done:** 7:00 AM Eastern, confirmed by ReserveOhio by phone, Dec 21, 2026. The dashboard's "Observed window openings" table keeps measuring it in case it changes.
-2. **Answers from ReserveOhio.** Call (866) 644-6727 and ask these questions, then record the answers in `docs/PHASE1-RESEARCH-AND-PLAN.md` §2.3:
+2. ~~**Answers from ReserveOhio.**~~ **Done (Dec 21, 2026).** Call (866) 644-6727 and ask these questions, then record the answers in `docs/PHASE1-RESEARCH-AND-PLAN.md` §2.3:
    - ~~Can one account hold reservations for several sites on the same dates? Is there a limit?~~ The agent saw no per-account site limit (phone, Dec 21, 2026; verbal only).
    - ~~Can one person book sites for the other families in the group?~~ Yes — at checkout, change the occupant name to the person staying at that site (phone, Dec 21, 2026).
-   - What is the "pass" that ReserveOhio's website says is required to reserve a campsite?
+   - ~~What is the "pass" that ReserveOhio's website says is required to reserve a campsite?~~ Not needed: a site was booked online on Dec 21, 2026 without one.
    - ~~Exactly what time do new dates open each day?~~ 7:00 AM Eastern (confirmed Dec 21, 2026).
 3. **Price on alerts.** The availability data has no prices. Showing nightly rates would take one extra request per site type. This is low priority, since the price appears on ReserveOhio when you book.
 4. ~~**More precise booking links.**~~ **Checked Dec 21, 2026: not possible.** ReserveOhio's links only name the park and campground (`#!park/106/515`); it ignores and removes any dates or site in the link, and keeps your chosen dates in the browser instead. So alerts now spell out the booking steps and give each site's name exactly as ReserveOhio's Site List shows it (e.g. *Campsite Electric #020*).

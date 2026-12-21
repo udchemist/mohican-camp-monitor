@@ -81,7 +81,7 @@ Each site returns a per-night "slice" with `IsFree`, `IsBlocked`, `ReservationId
 | Subleasing / transferring a site | Prohibited (OAC 1501:46-9-08) [VERIFIED]. |
 | Booking for other families | **Allowed.** ReserveOhio phone agent (Dec 21, 2026): you can book sites for other people; at checkout, change the **occupant name** on each reservation to the person actually staying there. [VERBAL] |
 | Occupancy | 6 people, 2 vehicles per site [VERIFIED] |
-| "You must have a pass to reserve a campsite" | A pop-up on ReserveOhio says this [VERIFIED text]. **[UNRESOLVED]** what pass. This may be new for 2026 and could add a step or cost at checkout. |
+| "You must have a pass to reserve a campsite" | A pop-up on ReserveOhio says this [VERIFIED text]. **Not needed in practice:** a campsite was booked on the website on Dec 21, 2026 without any pass. [VERIFIED by booking] |
 
 **Recommendation:** before Phase 6 (reservation help), call ReserveOhio at **(866) 644-6727** and ask:
 1. Can one account hold reservations for several campsites on the same dates?
@@ -90,7 +90,7 @@ Each site returns a per-night "slice" with `IsFree`, `IsBlocked`, `ReservationId
 4. What is the "pass" required to reserve a campsite?
 5. Exactly what time do new dates open each day?
 
-**Answers so far (phone, Dec 21, 2026):** (1)–(2) no per-account site limit that the agent could see; (5) 7:00 AM Eastern. (3) yes — set the occupant name at checkout to whoever is staying. Still open: (4) the "pass".
+**Answers so far (phone, Dec 21, 2026):** (1)–(2) no per-account site limit that the agent could see; (5) 7:00 AM Eastern. (3) yes — set the occupant name at checkout to whoever is staying. (4) no pass was needed — a site was booked online on Dec 21, 2026 without one. All five questions are answered.
 
 ### 2.4 Policy on automated access
 
