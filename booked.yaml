@@ -1,0 +1,18 @@
+# =====================================================================
+#  Reservations you have made (or are in the middle of making).
+#  Add one entry per campsite reservation. The monitor uses this to:
+#    - count booked sites toward your group of 5,
+#    - look for the remaining sites NEAR the ones you already have,
+#    - never suggest a site/date you already hold.
+#
+#  status: "booked"    = confirmed on ReserveOhio
+#          "preparing" = you're working on it right now (shown as a warning)
+#
+#  Example (remove the # signs to use):
+#  - site: 20
+#    arrival: 2027-06-18
+#    departure: 2027-06-27
+#    status: booked
+#    account: "Mom's account"     # optional note, do NOT put passwords here
+# =====================================================================
+reservations: []

@@ -1,0 +1,193 @@
+# Setup guide (no programming needed)
+
+Set aside about 30–45 minutes. You'll need:
+
+- a **GitHub account** (free): <https://github.com/signup>
+- a computer with a web browser
+- your **Discord** server, which you already have
+
+You'll do everything in the browser. Words in **bold** are buttons or menu items you click.
+
+---
+
+## Step 1 — Put the project on GitHub
+
+1. Sign in at <https://github.com>.
+2. Click the **+** in the top-right corner, then **New repository**.
+3. Fill it in:
+   - **Repository name:** `mohican-camp-monitor`
+   - Choose **Public**. This keeps it free, with unlimited checks and a free dashboard. Nothing private is stored.
+   - Leave everything else as it is, then click **Create repository**.
+4. On the next page, click the link **uploading an existing file**.
+5. Open the `mohican-camp-monitor` folder on your Desktop.
+   - Select **everything inside it** (Ctrl+A) **except** the `.venv`, `state` and `site` folders. Those are only for running it on your own computer.
+   - Drag your selection onto the GitHub page.
+   - Make sure the `.github` folder is included. It contains the automatic schedule.
+6. Scroll down and click **Commit changes**.
+
+> If the upload doesn't include the `.github` folder, create the files by hand.
+> Click **Add file → Create new file**, type `.github/workflows/monitor.yml` as the name, and paste in the contents.
+> Repeat for `release-watch.yml`, `tests.yml`, and `.github/scripts/state.sh`.
+
+## Step 2 — Let the monitor save its memory
+
+The monitor needs permission to save its history between checks.
+
+1. In your repository, click **Settings** (top menu, gear icon).
+2. In the left menu, click **Actions → General**.
+3. Scroll to **Workflow permissions**, select **Read and write permissions**, and click **Save**.
+
+## Step 3 — Turn on the dashboard web page
+
+1. Still in **Settings**, click **Pages** in the left menu.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+
+Nothing else is needed here. The page appears after the first check (Step 6).
+
+## Step 4 — Create the Discord webhook and store it safely
+
+A *webhook* is a private web address that lets the monitor post into one Discord channel.
+
+**In Discord** (desktop app or discord.com):
+
+1. Hover over the channel you want alerts in, then click the **⚙️ gear** (Edit Channel).
+2. Click **Integrations**, then **Webhooks**, then **New Webhook**.
+3. Click the new webhook (it may be called "Spidey Bot" or "Captain Hook").
+   - Rename it to `Mohican Monitor` if you like.
+   - Check that the **Channel** is right.
+4. Click **Copy Webhook URL**, then **Save Changes**.
+
+> Treat this address like a password. Anyone who has it can post in your channel. Don't put it in any file.
+
+**In GitHub:**
+
+1. In your repository, go to **Settings → Secrets and variables → Actions**.
+2. Click **New repository secret**.
+3. Fill it in:
+   - **Name:** `DISCORD_WEBHOOK_URL` (exactly like this)
+   - **Secret:** paste the webhook address you copied
+4. Click **Add secret**.
+
+The monitor never @mentions anyone. It simply posts messages in that channel.
+
+## Step 5 — Check your settings (target year and dates)
+
+1. In your repository, click **config.yaml**, then the **✏️ pencil** icon to edit.
+2. Check the `trip:` section. It's already set for 2027:
+
+   ```yaml
+   earliest_arrival: 2027-06-11
+   latest_departure: 2027-07-31
+   preferred_arrival: 2027-06-18
+   preferred_departure: 2027-06-27
+   min_nights: 7
+   max_nights: 9
+   ```
+
+3. If you change anything, click **Commit changes**.
+
+Tips for editing:
+- Keep the spaces at the start of each line exactly as they are.
+- Always put a space after a colon.
+- Write dates as YEAR-MONTH-DAY.
+
+If you make a mistake, the **Tests** workflow shows a red ❌ with a plain-English message saying what's wrong.
+
+## Step 6 — Run the first check by hand
+
+1. Click the **Actions** tab.
+   - If GitHub asks, click **I understand my workflows, go ahead and enable them**.
+2. On the left, click **Check availability**.
+3. Click **Run workflow**. In the **What to run** box, choose **send a Discord test message**, then click the green **Run workflow** button.
+4. After about a minute, a green ✅ should appear, along with a test message in your Discord channel.
+5. Run it again, this time choosing **check now**. This does a real check and builds the dashboard.
+
+If anything shows a red ❌, click it to read the message, then see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
+## Step 7 — Confirm the automatic schedule works
+
+- Go back to **Actions → Check availability** about an hour later. You should see runs roughly every 10 minutes.
+  - Most finish in seconds with a message like "Not due yet". That's normal: a real check happens every 30 minutes.
+- On the dashboard, **Last successful check** should never be more than about an hour old.
+- On release mornings, **Actions → Release-morning watch** shows a run lasting about an hour. On other days it finishes in seconds.
+
+## Step 8 — Open the dashboard
+
+Go to **Settings → Pages**. The address looks like `https://YOUR-GITHUB-NAME.github.io/mohican-camp-monitor/`. Bookmark it, including on your phone. The page refreshes itself every 10 minutes.
+
+---
+
+## Using it
+
+### When an alert arrives
+
+1. Open the ReserveOhio link in the alert. Log in, find the site number, choose the dates shown, and book.
+2. Afterwards, record it: open **booked.yaml** on GitHub, click ✏️, and add for example:
+
+   ```yaml
+   reservations:
+     - site: 20
+       arrival: 2027-06-18
+       departure: 2027-06-27
+       status: booked
+       account: "Mom's account"
+   ```
+
+   Then click **Commit changes**.
+
+The monitor then counts that site toward your group of 5. It also looks for the remaining sites close to the ones you have, and never suggests that site and those dates again.
+
+Use `status: preparing` while you're in the middle of a booking. The dashboard shows a reminder until you change it to `booked` or remove it.
+
+### Changing how often it checks
+
+In `config.yaml`, change `check_interval_minutes`. The smallest allowed value is 10. No other file needs changing.
+
+### Pausing it
+
+Go to **Actions → Check availability**, click **···**, then **Disable workflow**. Do the same for **Release-morning watch**. Use **Enable workflow** to turn them back on.
+
+---
+
+## Every year
+
+Do this in the fall, before the release mornings start (around December):
+
+1. In `config.yaml`, change the year in the four `trip:` dates (for example, 2027 → 2028).
+2. Review `excluded_sites` and the other settings.
+3. In `booked.yaml`, delete last year's entries. Leave `reservations: []` if there are none.
+4. Run **Actions → Check availability → Run workflow → validate (compare with the website)**.
+   - It lists the number of qualifying sites and the free sites for each night.
+   - Open ReserveOhio's Mohican map for one or two dates and confirm they match.
+   - If it warns about sites "not in sites.csv", see TROUBLESHOOTING → *Campground map or site types change*.
+5. Release mornings for June arrivals start in **mid-December**. The evening-before reminders tell you which dates open.
+
+---
+
+## Running it on your own computer (optional)
+
+You don't need this. It's useful only for troubleshooting with a helper. Open PowerShell in the project folder and run these one at a time.
+
+Create a Python environment:
+
+```powershell
+python -m venv .venv
+```
+
+Install the required packages:
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+Run a check that prints messages instead of sending them to Discord:
+
+```powershell
+$env:PYTHONPATH="src"; .venv\Scripts\python -m camp_monitor check --force --dry-run
+```
+
+Run the automated tests:
+
+```powershell
+$env:PYTHONPATH="src"; .venv\Scripts\python -m pytest -q
+```

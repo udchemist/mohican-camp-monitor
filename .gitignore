@@ -1,0 +1,11 @@
+# Created while running; saved on the monitor-state branch / GitHub Pages instead
+state/
+site/
+# Local Python files
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Never commit secrets
+.env
+*.secret

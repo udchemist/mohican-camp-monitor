@@ -1,0 +1,77 @@
+# =====================================================================
+#  Mohican Campsite Monitor — YOUR SETTINGS
+#  This is the only file you normally need to edit.
+#  Lines starting with # are notes and are ignored.
+#  Dates are written YEAR-MONTH-DAY, e.g. 2027-06-18.
+#  After editing on GitHub, click "Commit changes". The next check uses it.
+# =====================================================================
+
+campground:
+  name: Mohican State Park Campground
+  # ReserveOhio's internal numbers for Mohican (verified Dec 2026).
+  # Do not change unless ReserveOhio changes them (see TROUBLESHOOTING.md).
+  park_id: 106
+  facility_id: 515
+
+trip:
+  # ---- Change these each year ----
+  earliest_arrival: 2027-06-11      # first night you could arrive
+  latest_departure: 2027-07-31      # last morning you could check out
+  preferred_arrival: 2027-06-18
+  preferred_departure: 2027-06-27
+  # Acceptable trip lengths, in nights
+  min_nights: 7
+  max_nights: 9
+
+sites:
+  # Which ReserveOhio site types count. (Non-electric, tent-only and cabins
+  # are never included.)
+  allowed_types:
+    - Campsite Electric
+    - Campsite Full Hookup
+  # Sites you never want, no matter what. Add or remove numbers freely.
+  excluded_sites: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41,
+                   45, 47, 49, 51, 53, 55, 57, 59]
+
+split_stays:
+  # Report trips that need you to move between sites mid-stay?
+  enabled: true
+  # Most moves allowed in one trip (1 move = 2 reservations).
+  max_moves: 1
+
+group:
+  desired_sites: 5         # ideal group size
+  minimum_full_group: 4    # smallest group you'd call "complete"
+  # Two sites at most this many meters apart (pin to pin) on the official
+  # ReserveOhio map AND numbered next to each other count as "adjacent".
+  adjacent_meters: 35
+  # Groups spread wider than this are labelled "too far to walk easily".
+  walking_meters: 400
+
+monitoring:
+  # How often to check, in minutes (smallest allowed: 10).
+  check_interval_minutes: 30
+  # Release mornings: new arrival dates open 6 months ahead, reportedly
+  # around 7:00 AM Eastern. The monitor watches closely in this window.
+  release_watch:
+    enabled: true
+    start: "06:50"         # Eastern time
+    end: "07:30"
+    poll_seconds: 60
+
+notifications:
+  discord:
+    enabled: true          # the webhook address goes in GitHub Secrets, NOT here
+  # Never send the same opportunity more than once per this many minutes.
+  min_minutes_between_repeats: 60
+  # Post a reminder the evening before each release morning.
+  release_reminders: true
+  # Most opportunities listed in one Discord update (the dashboard has all).
+  max_items_per_message: 12
+  # Also tell you when a site you were alerted about is no longer free.
+  notify_when_gone: true
+
+reservations:
+  # Version 1 only PREPARES bookings (links + checklist). It never logs in,
+  # adds to cart, or pays. Record what you booked in booked.yaml.
+  mode: prepare_only

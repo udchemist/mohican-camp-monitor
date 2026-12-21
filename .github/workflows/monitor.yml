@@ -1,0 +1,88 @@
+# Regular availability check.
+# GitHub wakes this up every 10 minutes; the program itself decides whether a
+# check is due using `check_interval_minutes` in config.yaml (default 30), so
+# you never need to edit this file to change the frequency.
+# Note: GitHub may start scheduled runs late (sometimes 10-30 minutes) or skip
+# one when busy. Release mornings are handled separately by release-watch.yml.
+name: Check availability
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to run"
+        type: choice
+        default: check now
+        options:
+          - check now
+          - send a Discord test message
+          - validate (compare with the website)
+
+permissions:
+  contents: write     # save state to the monitor-state branch
+  pages: write        # publish the dashboard
+  id-token: write
+  actions: write      # keep scheduled runs from being auto-disabled
+
+concurrency:
+  group: availability-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Load saved state
+        run: bash .github/scripts/state.sh load
+      - name: Check ReserveOhio
+        id: check
+        run: |
+          before=$(sha1sum state/state.json 2>/dev/null || echo none)
+          MODE="${{ inputs.mode }}"
+          if [ "$MODE" = "send a Discord test message" ]; then
+            python -m camp_monitor test-discord || status=$?
+          elif [ "$MODE" = "validate (compare with the website)" ]; then
+            python -m camp_monitor validate || status=$?
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python -m camp_monitor check --force || status=$?
+          else
+            python -m camp_monitor check || status=$?
+          fi
+          after=$(sha1sum state/state.json 2>/dev/null || echo none)
+          if [ "$before" != "$after" ]; then echo "ran=true" >> "$GITHUB_OUTPUT"; else echo "ran=false" >> "$GITHUB_OUTPUT"; fi
+          exit ${status:-0}
+      - name: Save state
+        if: always() && steps.check.outputs.ran == 'true'
+        run: bash .github/scripts/state.sh save
+      - name: Upload dashboard
+        if: always() && steps.check.outputs.ran == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - name: Publish dashboard
+        id: deploy
+        if: always() && steps.check.outputs.ran == 'true'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Keep schedule enabled
+        if: always()
+        continue-on-error: true
+        run: |
+          gh workflow enable monitor.yml >/dev/null 2>&1 || true
+          gh workflow enable release-watch.yml >/dev/null 2>&1 || true

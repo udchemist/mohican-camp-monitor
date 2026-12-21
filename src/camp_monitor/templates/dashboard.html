@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="600">
+<title>Mohican Campsite Monitor · {{ year }}</title>
+<style>
+  :root { --bg:#f6f7f4; --card:#fff; --ink:#1f2a1f; --muted:#5f6b5f; --line:#dde2da;
+          --green:#2e7d32; --blue:#1565c0; --orange:#e65100; --gold:#b7791f; --red:#c62828; --grey:#757575; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#1f3a24; color:#fff; padding:18px 20px; }
+  header h1 { margin:0; font-size:22px; } header p { margin:4px 0 0; opacity:.85; }
+  main { max-width:1150px; margin:0 auto; padding:16px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:0 0 16px; }
+  h2 { margin:0 0 10px; font-size:18px; } h3 { margin:14px 0 6px; font-size:15px; }
+  .muted { color:var(--muted); } .small { font-size:13px; }
+  .stats { display:flex; flex-wrap:wrap; gap:10px; }
+  .stat { flex:1 1 180px; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .stat b { display:block; font-size:17px; }
+  .pref { border:2px solid var(--gold); background:#fffaf0; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; font-weight:600; color:#fff; white-space:nowrap; }
+  .b-complete { background:var(--gold); } .b-complete-min { background:var(--green); } .b-partial { background:var(--blue); }
+  .b-single { background:var(--green); } .b-split { background:var(--orange); } .b-pref { background:var(--gold); }
+  .b-new { background:var(--green); } .b-gone { background:var(--grey); } .b-back { background:var(--blue); }
+  .b-err { background:var(--red); } .b-open { background:var(--green); } .b-soon { background:var(--blue); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+  tr.prefrow { background:#fff6db; }
+  .grid td, .grid th { text-align:center; padding:4px; }
+  .cell { display:inline-block; min-width:34px; padding:2px 4px; border-radius:4px; }
+  .c0 { background:#eee; color:#999; } .c1 { background:#d7ecd9; } .c2 { background:#a5d6a7; } .c4 { background:#66bb6a; color:#fff; } .c5 { background:#2e7d32; color:#fff; }
+  .cf { background:repeating-linear-gradient(45deg,#f3f3f3,#f3f3f3 4px,#e8e8e8 4px,#e8e8e8 8px); color:#999; }
+  .cp { outline:2px solid var(--gold); }
+  .alert { border-left:4px solid var(--red); background:#fdecea; padding:10px 12px; border-radius:6px; margin-bottom:12px; }
+  .warn { border-left:4px solid var(--gold); background:#fff8e1; padding:10px 12px; border-radius:6px; margin-bottom:12px; }
+  details summary { cursor:pointer; font-weight:600; margin:6px 0; }
+  a.btn { display:inline-block; background:var(--green); color:#fff; padding:7px 14px; border-radius:6px; text-decoration:none; font-weight:600; }
+  .legend span { margin-right:12px; }
+  @media (max-width:700px){ .hide-sm{ display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏕️ {{ cfg.campground_name }} — {{ year }} availability</h1>
+  <p>Electric &amp; full-hookup sites · {{ cfg.min_nights }}–{{ cfg.max_nights }} nights · arrive {{ cfg.earliest_arrival.strftime('%b %d') }} or later, leave by {{ cfg.latest_departure.strftime('%b %d') }}</p>
+</header>
+<main>
+
+{% if failures %}
+<div class="alert"><b>Last {{ failures }} check(s) failed.</b> {{ last_error }}<br>
+<span class="small">The information below is from the last successful check ({{ last_success }}). See TROUBLESHOOTING.md.</span></div>
+{% endif %}
+{% for b in preparing %}
+<div class="warn">⏳ You marked site <b>{{ b.site }}</b> ({{ b.arrival.strftime('%b %d') }} → {{ b.departure.strftime('%b %d') }}) as <b>preparing</b>. Change it to <code>booked</code> in booked.yaml once confirmed, or remove it.</div>
+{% endfor %}
+
+<section>
+  <div class="stats">
+    <div class="stat"><span class="muted small">Last successful check</span><b>{{ last_success }}</b></div>
+    <div class="stat"><span class="muted small">Bookable arrivals through</span><b>{{ edge }}</b></div>
+    <div class="stat"><span class="muted small">Next release day</span>
+      <b>{% if next_release %}{{ next_release.day }}{% else %}none left{% endif %}</b>
+      {% if next_release %}<span class="small">opens arrival {{ next_release.arrival }}{% if next_release.preferred %} ⭐{% endif %}</span>{% endif %}</div>
+    <div class="stat"><span class="muted small">Qualifying sites watched</span><b>{{ eligible_count if has_data else '—' }}</b></div>
+  </div>
+  <p style="margin:12px 0 0"><a class="btn" href="{{ booking_url }}" target="_blank" rel="noopener">Open Mohican Campground on ReserveOhio ↗</a></p>
+  <p class="legend small muted" style="margin-top:10px">
+    <span><span class="badge b-complete">FULL GROUP</span> {{ cfg.desired_sites }} sites</span>
+    <span><span class="badge b-complete-min">GROUP OF {{ cfg.minimum_full_group }}</span></span>
+    <span><span class="badge b-partial">PARTIAL</span> fewer sites</span>
+    <span><span class="badge b-single">ONE SITE</span> whole stay at one site</span>
+    <span><span class="badge b-split">CAMPSITE CHANGE</span> continuous, but you move</span>
+    <span><span class="badge b-pref">⭐ PREFERRED</span> {{ pref_label }}</span>
+  </p>
+</section>
+
+{% if has_data %}
+<section class="pref">
+  <h2>⭐ Your preferred stay: {{ pref_label }}</h2>
+  {% if not pref.opened %}<p class="muted">These dates are not bookable yet — see the release calendar below.</p>{% endif %}
+  {% if pref.group %}
+    {% set g = pref.group %}
+    <p><span class="badge b-{{ g.status }}">{{ {'complete':'FULL GROUP','complete-min':'GROUP OF 4','partial':'PARTIAL'}[g.status] }}</span>
+       <b>{{ g.total }} of {{ cfg.desired_sites }}</b> qualifying sites free for the whole stay{% if g.need5 %} — need {{ g.need4 }} more for {{ cfg.minimum_full_group }}, {{ g.need5 }} more for {{ cfg.desired_sites }}{% endif %}.</p>
+    <ul>{% for o in g.options %}<li>Best {{ o.size }}: sites <b>{{ o.sites }}</b> — {{ o.prox }}</li>{% endfor %}</ul>
+  {% else %}
+    <p><b>No qualifying site is free for the whole preferred stay right now.</b>{% if pref.max_seen %} Earlier checks saw up to {{ pref.max_seen }}.{% endif %}</p>
+  {% endif %}
+  {% if pref.singles %}<p class="small">Sites: {% for s in pref.singles %}<b>{{ s.site }}</b> ({{ s.type }}, area {{ s.area }}){% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  {% if pref.split %}
+    <p><span class="badge b-split">CAMPSITE CHANGE</span> Possible with {{ pref.split.moves }} move(s):
+    {% for s in pref.split.segments %}site <b>{{ s.site }}</b> {{ s.from }} → {{ s.to }}{% if not loop.last %} ➜ {% endif %}{% endfor %}</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>👥 Group opportunities <span class="muted small">(ranked: number of sites → nights → closeness)</span></h2>
+  {% if groups %}
+  <table>
+    <tr><th>Dates</th><th>Sites free</th><th>Still needed</th><th>Best combinations (closeness)</th><th class="hide-sm">Most seen</th></tr>
+    {% for g in groups %}
+    <tr class="{{ 'prefrow' if g.pref }}">
+      <td><b>{{ g.dates }}</b><br><span class="small muted">{{ g.nights }} nights</span>{% if g.pref %} ⭐{% endif %}</td>
+      <td><span class="badge b-{{ g.status }}">{{ g.total }} / {{ cfg.desired_sites }}</span>{% if g.booked %}<br><span class="small">incl. booked {{ g.booked|join(', ') }}</span>{% endif %}</td>
+      <td class="small">{% if g.need5 %}{{ g.need4 }} for {{ cfg.minimum_full_group }} · {{ g.need5 }} for {{ cfg.desired_sites }}{% else %}—{% endif %}</td>
+      <td class="small">{% for o in g.options %}<div><b>{{ o.size }}:</b> {{ o.sites }} — {{ o.prox }}</div>{% endfor %}</td>
+      <td class="small hide-sm">{{ g.max_seen }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% if groups_total > groups|length %}<p class="small muted">Showing top {{ groups|length }} of {{ groups_total }} date ranges.</p>{% endif %}
+  {% else %}<p class="muted">No qualifying sites are free for any whole date range right now.</p>{% endif %}
+
+  <h3>Comparison across dates <span class="muted small">(sites free for the whole stay; striped = not bookable yet)</span></h3>
+  <div style="overflow-x:auto"><table class="grid">
+    <tr><th>Arrive</th>{% for n in grid_nights %}<th>{{ n }} nights</th>{% endfor %}</tr>
+    {% for row in grid_rows %}
+    <tr><td>{{ row.arrival }}</td>
+      {% for c in row.cells %}<td>{% if c %}<span class="cell {{ 'cf' if c.future else ('c0' if c.n == 0 else ('c5' if c.n >= 5 else ('c4' if c.n >= 4 else ('c2' if c.n >= 2 else 'c1')))) }} {{ 'cp' if c.pref }}">{{ '·' if c.future else c.n }}</span>{% endif %}</td>{% endfor %}
+    </tr>
+    {% endfor %}
+  </table></div>
+</section>
+
+<section>
+  <h2><span class="badge b-single">ONE SITE</span> Individual campsites</h2>
+  {% if singles %}
+  <table>
+    <tr><th>Site</th><th>Type</th><th class="hide-sm">Area</th><th>Best dates</th><th>Nights</th><th class="hide-sm">Other date options</th><th class="hide-sm">Nearest other free</th></tr>
+    {% for s in singles %}
+    <tr class="{{ 'prefrow' if s.pref }}"><td><b>{{ s.site }}</b>{% if s.pref %} ⭐{% endif %}</td><td>{{ s.type }}</td><td class="hide-sm small">{{ s.area }}</td>
+      <td>{{ s.best }}</td><td>{{ s.nights }}</td><td class="hide-sm">{{ s.options - 1 }}</td><td class="hide-sm small">{{ s.near }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">None right now.</p>{% endif %}
+</section>
+
+<section>
+  <h2><span class="badge b-split">CAMPSITE CHANGE</span> Continuous stays that need a move</h2>
+  <p class="small muted">Shown only for dates where no single site is free for the whole stay. Each part is a separate reservation; there are no gaps.</p>
+  {% if splits %}
+  <table>
+    <tr><th>Dates</th><th>Reservations</th><th class="hide-sm">Move distance</th></tr>
+    {% for it in splits %}
+    <tr class="{{ 'prefrow' if it.pref }}"><td><b>{{ it.dates }}</b>{% if it.pref %} ⭐{% endif %}<br><span class="small muted">{{ it.nights }} nights · {{ it.moves }} move(s)</span></td>
+      <td class="small">{% for s in it.segments %}<div>{{ loop.index }}. Site <b>{{ s.site }}</b> ({{ s.type }}) {{ s.from }} → {{ s.to }} · {{ s.nights }} night(s)</div>{% endfor %}</td>
+      <td class="hide-sm">~{{ it.dist }} m</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">None right now.</p>{% endif %}
+</section>
+{% else %}
+<section><p>No successful check yet. If this persists, see TROUBLESHOOTING.md.</p></section>
+{% endif %}
+
+<section>
+  <h2>🔄 Changes since the previous check</h2>
+  {% if changes_since_last %}
+  <table>{% for e in changes_since_last %}<tr><td class="small muted">{{ e.at }}</td><td><span class="badge b-{{ e.kind }}">{{ {'new':'NEW','gone':'GONE','back':'AVAILABLE AGAIN'}[e.kind] }}</span></td><td>{{ e.summary }}</td></tr>{% endfor %}</table>
+  {% else %}<p class="muted">No changes.</p>{% endif %}
+  <details><summary>Recent history (last {{ changes_recent|length }} changes)</summary>
+  <table>{% for e in changes_recent %}<tr><td class="small muted">{{ e.at }}</td><td><span class="badge b-{{ e.kind }}">{{ {'new':'NEW','gone':'GONE','back':'AVAILABLE AGAIN'}[e.kind] }}</span></td><td class="small">{{ e.summary }}</td></tr>{% endfor %}</table>
+  </details>
+</section>
+
+<section>
+  <h2>📅 Release calendar</h2>
+  <p class="small muted">Each arrival date becomes bookable 6 months earlier (Eastern time, reportedly ~7:00 AM). Once an arrival is open you can book up to 14 nights.</p>
+  <details {% if next_release %}open{% endif %}><summary>Arrival dates and when they open</summary>
+  <table>
+    <tr><th>Opens on</th><th>Arrival date</th><th>Status</th></tr>
+    {% for r in calendar %}
+    <tr class="{{ 'prefrow' if r.preferred }}"><td>{{ r.day }}{% if r.today %} <b>(today)</b>{% endif %}{% if r.estimated %} <span class="small muted">(estimate)</span>{% endif %}</td>
+      <td>{{ r.arrival }}{% if r.preferred %} ⭐{% endif %}</td>
+      <td>{% if r.opened %}<span class="badge b-open">OPEN</span>{% else %}<span class="badge b-soon">UPCOMING</span>{% endif %}</td></tr>
+    {% endfor %}
+  </table></details>
+  {% if release_log %}
+  <h3>Observed window openings</h3>
+  <table><tr><th>Window moved</th><th>First seen</th><th>Previous check</th></tr>
+  {% for e in release_log %}<tr><td>{{ e.edge_before or 'start' }} → {{ e.edge_after }}</td><td>{{ e.seen }}{% if e.watch %} <span class="small muted">(release watch)</span>{% endif %}</td><td class="small muted">{{ e.prev }}</td></tr>{% endfor %}
+  </table>
+  <p class="small muted">The actual release time is somewhere between "Previous check" and "First seen".</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>📝 Your reservations (booked.yaml)</h2>
+  {% if bookings %}
+  <table><tr><th>Site</th><th>Dates</th><th>Status</th><th>Note</th></tr>
+  {% for b in bookings %}<tr><td><b>{{ b.site }}</b></td><td>{{ b.arrival.strftime('%b %d') }} → {{ b.departure.strftime('%b %d') }} ({{ b.nights }} nights)</td><td>{{ b.status }}</td><td class="small">{{ b.account }}</td></tr>{% endfor %}
+  </table>
+  {% else %}<p class="muted">None recorded yet. After you book, add it to booked.yaml so the monitor counts it toward your group.</p>{% endif %}
+</section>
+
+<p class="small muted">Generated {{ now }}. Availability changes constantly — always confirm on ReserveOhio before relying on it. Distances are straight-line between ReserveOhio's map pins (approximate). This page refreshes itself every 10 minutes.</p>
+</main>
+</body>
+</html>
