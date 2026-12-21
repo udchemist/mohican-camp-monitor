@@ -94,7 +94,7 @@ def run_check(paths: Paths, notifier: Notifier | None, client: ReserveOhioClient
     if not force and not state.due(now, cfg.check_interval_minutes):
         log.info("Not due yet (every %d min; last check %s). Skipping.", cfg.check_interval_minutes, state.last_attempt)
         return 0
-    if not during_watch and release_watch_active(cfg, state, now):
+    if not force and not during_watch and release_watch_active(cfg, state, now):
         log.info("A release-morning watch is running now and handles checks; skipping this scheduled check.")
         return 0
     book = load_sites(paths.sites, cfg.adjacent_meters)

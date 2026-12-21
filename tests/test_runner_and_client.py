@@ -245,3 +245,11 @@ def test_regular_checks_pause_during_release_watch(project):
     code = run_check(project, silent(), BrokenClient(AssertionError("should not fetch")),
                      now=at(7, 5).astimezone(UTC))
     assert code == 0 and State.load(project.state).last_attempt is None
+
+
+def test_manual_check_now_runs_even_during_release_watch(project):
+    """A person pressing "check now" always gets a real check."""
+    State(window_edge="2027-07-03").save(project.state)
+    at = dt.datetime(2027, 1, 4, 7, 5, tzinfo=EASTERN).astimezone(UTC)
+    run_check(project, silent(), now=at, force=True, snapshot=real_snapshot())
+    assert State.load(project.state).last_attempt is not None
