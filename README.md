@@ -1,12 +1,12 @@
 # Mohican Campsite Monitor
 
-Watches **Mohican State Park Campground** (Ohio) on ReserveOhio for electric and full-hookup campsites that fit your summer trip. It posts to your **Discord** channel when something opens up and keeps a **dashboard web page** up to date. GitHub keeps the schedule and the dashboard, but the checks themselves run on your own PC (ReserveOhio blocks GitHub's servers), so that PC needs to be on and awake.
+Watches **Mohican State Park Campground** (Ohio) on ReserveOhio for electric and full-hookup campsites that fit your summer trip. It posts to your **Discord** channel when something opens up and keeps a **dashboard web page** up to date. Your own PC starts and runs the checks (ReserveOhio blocks GitHub's servers, and GitHub's timer runs hours late), while GitHub keeps the memory and the dashboard, so that PC needs to be on and awake.
 
 It **never books anything by itself**. When it finds something, you book it on ReserveOhio yourself.
 
 ## What it does
 
-- **Checks every 30 minutes** (you can change this). Each check is one polite request to ReserveOhio's public availability data; no login is needed.
+- **Checks every 10 minutes while your PC is on and plugged in** (you can change this). Each check is one polite request to ReserveOhio's public availability data; no login is needed.
 - **Watches closely on release mornings.** New arrival dates open 6 months ahead, at 7:00 AM Eastern. On those mornings it watches every minute from 6:50 to 7:30 AM. The evening before, it posts a reminder.
 - **Finds every trip that fits:**
   - **Single-site stays:** 7–9 nights at one site, arriving June 11 or later and leaving by July 31.
@@ -35,7 +35,7 @@ It **never books anything by itself**. When it finds something, you book it on R
 ## Important limits (please read)
 
 - **Release mornings are a race.** Sites can be gone within seconds of 7:00 AM. Be logged in to ReserveOhio before then and book directly. The monitor's biggest value is catching **cancellations**, which happen at random times.
-- **GitHub's timer is not exact.** Scheduled runs can start 10–30 minutes late, and occasionally one is skipped. The release-morning watch starts early to make up for this.
+- **GitHub's timer is not exact.** On Dec 21–24, 2026 it started checks only every 4–7 hours and missed the release mornings, so the PC now starts everything itself. GitHub's timer is only a backup.
 - **Distances are approximate.** They're straight lines between ReserveOhio's own map pins, accurate to about ±10–20 m. Roads and the river aren't taken into account.
 - **Data can be stale by the time you look.** Always confirm on ReserveOhio.
 

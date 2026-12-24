@@ -65,6 +65,8 @@ def test_full_check_on_real_data(project):
 
 def test_runs_skip_when_not_due(project):
     now = dt.datetime(2027, 1, 5, 17, tzinfo=UTC)
+    cfg = project.config.read_text(encoding="utf-8")
+    project.config.write_text(cfg.replace("check_interval_minutes: 10", "check_interval_minutes: 30"), encoding="utf-8")
     run_check(project, silent(), now=now, snapshot=real_snapshot())
     before = State.load(project.state).last_attempt
     run_check(project, silent(), now=now + dt.timedelta(minutes=10), snapshot=real_snapshot())
@@ -265,3 +267,16 @@ def test_alerts_wait_until_discord_is_set_up(project):
     later = silent()
     run_check(project, later, now=now + dt.timedelta(minutes=30), force=True, snapshot=real_snapshot())
     assert [m.title for m in later.sent if "campsite change" in m.title]
+
+
+def test_pc_timer_checks_when_due_even_in_the_release_window(project):
+    """If the release watch failed to start, the 10-minute timer still checks."""
+    State(window_edge="2027-07-03").save(project.state)
+    at = dt.datetime(2027, 1, 4, 7, 5, tzinfo=EASTERN).astimezone(UTC)
+    run_check(project, silent(), now=at, timer=True, snapshot=real_snapshot())
+    first = State.load(project.state).last_attempt
+    assert first is not None
+    run_check(project, silent(), now=at + dt.timedelta(minutes=5), timer=True, snapshot=real_snapshot())
+    assert State.load(project.state).last_attempt == first        # not due yet
+    run_check(project, silent(), now=at + dt.timedelta(minutes=10), timer=True, snapshot=real_snapshot())
+    assert State.load(project.state).last_attempt != first

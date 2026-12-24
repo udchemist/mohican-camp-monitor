@@ -1,11 +1,14 @@
-# Keeps the PC awake until 7:40 AM so the campsite monitor's release-morning
-# watch (6:50-7:30 AM Eastern) can run. Started by the "Mohican monitor wake"
-# scheduled task at 6:00 AM. Lets the PC sleep normally again afterwards.
+# Keeps the PC awake while it is PLUGGED IN, so the campsite monitor can run.
+# On battery it does nothing, so the PC sleeps normally. The screen still turns off.
+# Runs in the background from the "Mohican monitor keep awake" scheduled task.
 Add-Type -Namespace Win32 -Name Power -MemberDefinition @'
 [DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);
 '@
-$ES_CONTINUOUS = [uint32]2147483648; $ES_SYSTEM_REQUIRED = [uint32]1
-[Win32.Power]::SetThreadExecutionState($ES_CONTINUOUS -bor $ES_SYSTEM_REQUIRED) | Out-Null
-$until = (Get-Date).Date.AddHours(7).AddMinutes(40)
-while ((Get-Date) -lt $until) { Start-Sleep -Seconds 60 }
-[Win32.Power]::SetThreadExecutionState($ES_CONTINUOUS) | Out-Null
+Add-Type -AssemblyName System.Windows.Forms
+$CONTINUOUS = [uint32]2147483648; $SYSTEM_REQUIRED = [uint32]1
+while ($true) {
+    $pluggedIn = [System.Windows.Forms.SystemInformation]::PowerStatus.PowerLineStatus -eq 'Online'
+    $flags = if ($pluggedIn) { [uint32]($CONTINUOUS -bor $SYSTEM_REQUIRED) } else { $CONTINUOUS }
+    [Win32.Power]::SetThreadExecutionState($flags) | Out-Null
+    Start-Sleep -Seconds 60
+}

@@ -5,12 +5,13 @@
 # It does three things:
 #   1. Starts the GitHub runner hidden whenever you sign in to Windows
 #      (a file called mohican-runner.vbs in your Startup folder), and starts it now.
-#   2. Creates the "Mohican monitor wake" task: wakes the PC at 6:00 AM daily
-#      (only when plugged in) and keeps it awake until 7:40 AM.
-#   3. Checks that Git Bash and Python are installed.
+#   2. Creates three scheduled tasks: start a check every 10 minutes, start the
+#      release-morning watch at 6:45 AM Eastern, and keep the PC awake while
+#      it is plugged in. (GitHub's own timer can be hours late.)
+#   3. Checks that Git Bash, Python and GitHub CLI are installed.
 #
 # To undo: delete mohican-runner.vbs (Win+R, shell:startup) and run
-#   Unregister-ScheduledTask -TaskName "Mohican monitor wake" -Confirm:$false
+#   Unregister-ScheduledTask -TaskName "Mohican monitor*" -Confirm:$false
 param(
     [string]$RunnerDir = (Join-Path $env:USERPROFILE 'actions-runner'),
     [switch]$NoWake,
@@ -53,20 +54,45 @@ if (Get-Process Runner.Listener -ErrorAction SilentlyContinue) {
     else { $problems += "The runner didn't start. Try double-clicking $runCmd to see its message." }
 }
 
-# --- 2. daily wake-up ------------------------------------------------------
+# --- 2. timers: this PC starts the checks itself ----------------------------
 if ($NoWake) {
-    Write-Host '[--] Skipped the 6:00 AM wake-up task (-NoWake)'
+    Write-Host '[--] Skipped the timers (-NoWake); only GitHub''s own (often late) timer will start checks'
 } else {
-    $keepAwake = Join-Path $RunnerDir 'keep-awake.ps1'
-    Copy-Item (Join-Path $PSScriptRoot 'keep-awake.ps1') $keepAwake -Force
-    $action  = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $keepAwake + '"')
-    $trigger = New-ScheduledTaskTrigger -Daily -At 6:00AM
-    $set     = New-ScheduledTaskSettingsSet -WakeToRun -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2)
-    Register-ScheduledTask -TaskName 'Mohican monitor wake' -Description 'Wakes the PC for the Mohican campsite monitor release-morning watch.' -Action $action -Trigger $trigger -Settings $set -Force | Out-Null
-    $next = (Get-ScheduledTaskInfo -TaskName 'Mohican monitor wake').NextRunTime
-    Write-Host "[ok] Wake-up task created; next wake-up $next (PC clock time)"
-    if ((Get-TimeZone).Id -ne 'Eastern Standard Time') {
-        $problems += "This PC isn't on Eastern time, so the 6:00 AM wake-up isn't 6:00 AM Eastern. Open Task Scheduler, find 'Mohican monitor wake', and change its time to match 6:00 AM Eastern."
+    foreach ($f in 'run-hidden.vbs', 'start-check.ps1', 'keep-awake.ps1') {
+        Copy-Item (Join-Path $PSScriptRoot $f) $RunnerDir -Force
+    }
+    $vbsRun = Join-Path $RunnerDir 'run-hidden.vbs'
+    function Add-MonitorTask($name, $about, $arguments, $trigger, $limit) {
+        $action = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument ('//B "' + $vbsRun + '" ' + $arguments)
+        $set = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit $limit
+        Register-ScheduledTask -TaskName $name -Description $about -Action $action -Trigger $trigger -Settings $set -Force | Out-Null
+        Write-Host "[ok] Task '$name' created"
+    }
+    $midnight = (Get-Date).Date
+    $every10  = New-TimeSpan -Minutes 10
+    Add-MonitorTask 'Mohican monitor checks' 'Starts a campsite check every 10 minutes.' 'start-check.ps1 checks' `
+        (New-ScheduledTaskTrigger -Once -At $midnight -RepetitionInterval $every10) (New-TimeSpan -Minutes 5)
+    # 6:45 AM Eastern, in this PC's own time zone
+    $et = [TimeZoneInfo]::FindSystemTimeZoneById('Eastern Standard Time')
+    $releaseAt = [TimeZoneInfo]::ConvertTime([DateTime]::SpecifyKind($midnight.AddHours(6).AddMinutes(45), 'Unspecified'), $et, [TimeZoneInfo]::Local)
+    Add-MonitorTask 'Mohican monitor release watch' 'Starts the release-morning watch at 6:45 AM Eastern.' 'start-check.ps1 release' `
+        (New-ScheduledTaskTrigger -Daily -At $releaseAt) (New-TimeSpan -Minutes 5)
+    Add-MonitorTask 'Mohican monitor keep awake' 'Keeps the PC awake while plugged in.' 'keep-awake.ps1' `
+        (New-ScheduledTaskTrigger -Once -At $midnight -RepetitionInterval $every10) ([TimeSpan]::Zero)
+    # replaced by the tasks above
+    Unregister-ScheduledTask -TaskName 'Mohican monitor wake' -Confirm:$false -ErrorAction SilentlyContinue
+    Start-ScheduledTask -TaskName 'Mohican monitor keep awake'
+
+    $gh = Join-Path $env:ProgramFiles 'GitHub CLI\gh.exe'
+    if (-not (Test-Path $gh)) { $gh = (Get-Command gh -ErrorAction SilentlyContinue).Source }
+    if (-not $gh) {
+        $problems += 'GitHub CLI is not installed (the timers need it). Install it from https://cli.github.com, then run "gh auth login" in PowerShell.'
+    } else {
+        $ErrorActionPreference = 'Continue'
+        & $gh auth status *> $null
+        if ($LASTEXITCODE -ne 0) { $problems += 'GitHub CLI is not signed in. Run "gh auth login" in PowerShell.' }
+        else { Write-Host '[ok] GitHub CLI is signed in' }
+        $ErrorActionPreference = 'Stop'
     }
 }
 

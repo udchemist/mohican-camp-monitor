@@ -83,7 +83,7 @@ ReserveOhio may be blocking your home connection too: pause the monitor
 
 ## GitHub Actions does not run on schedule
 
-- **Runs start late or are skipped.** This is normal for GitHub's free timer, especially at the top of the hour. Gaps of up to about 30 minutes are expected, and longer gaps happen occasionally.
+- **Checks are more than about 20 minutes apart.** The PC starts them, not GitHub (whose timer can be 4–7 hours late and is only a backup). Check that the PC is plugged in and signed in, then open `timer.log` in the `actions-runner` folder: it should gain a "started" line every 10 minutes. If it says "failed", run `gh auth status` in PowerShell and sign in again with `gh auth login` if needed. If there are no new lines, run `setup-pc.ps1` again.
 - **No runs at all for a day or more:**
   - Go to **Actions** and check that the workflows aren't **disabled**. If one is, click it, then **Enable workflow**.
   - GitHub turns off schedules in repositories with no activity for 60 days. The monitor re-enables itself on every run, but if it was off long enough to stop completely, re-enable it by hand.
@@ -91,7 +91,7 @@ ReserveOhio may be blocking your home connection too: pause the monitor
 - **Release-morning watch didn't run:**
   - It only does real work on mornings when an arrival date in your range opens. On other days it exits in seconds, which is correct.
   - On release days, look for a run that lasted about an hour.
-  - If GitHub skipped all four start times (rare), the regular checks still run every 30 minutes.
+  - If the watch didn't start, the regular checks still run every 10 minutes. Look for a "release" line at 6:45 AM in `timer.log`.
 
 ## Discord notifications stop working
 
@@ -121,7 +121,7 @@ If GitHub ever asks you to sign in again, that's your GitHub account, not the mo
 3. **Actions → Check availability:** open the latest run that did a real check (not "Not due yet").
    - A failed **Publish dashboard** step usually means Pages isn't set up (Step 3).
    - It can also mean the `github-pages` environment only allows the `main` branch. Check **Settings → Environments → github-pages**.
-4. The page only updates when a real check runs, about every 30 minutes.
+4. The page only updates when a real check runs, about every 10 minutes.
 
 ## Campground map or site types change
 

@@ -50,7 +50,7 @@ group:
 
 monitoring:
   # How often to check, in minutes (smallest allowed: 10).
-  check_interval_minutes: 30
+  check_interval_minutes: 10
   # Post "monitor is offline" to Discord if there has been no successful
   # check for this many hours (the PC doing the checks may be off or asleep).
   # A reminder follows once a day while it stays offline.

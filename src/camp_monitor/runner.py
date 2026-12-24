@@ -94,15 +94,18 @@ def _revert(state: State, plan: Plan, before: dict) -> None:
 
 def run_check(paths: Paths, notifier: Notifier | None, client: ReserveOhioClient | None = None,
               now: dt.datetime | None = None, force: bool = False, during_watch: bool = False,
-              snapshot: Snapshot | None = None) -> int:
-    """One monitoring pass. Returns a process exit code (0 = fine)."""
+              snapshot: Snapshot | None = None, timer: bool = False) -> int:
+    """One monitoring pass. Returns a process exit code (0 = fine).
+
+    timer: started by the PC's own timer. The PC runs one job at a time, so if
+    this is running then no release watch is; never pause for one."""
     now = now or dt.datetime.now(dt.timezone.utc)
     cfg = load_config(paths.config)
     state = State.load(paths.state)
     if not force and not state.due(now, cfg.check_interval_minutes):
         log.info("Not due yet (every %d min; last check %s). Skipping.", cfg.check_interval_minutes, state.last_attempt)
         return 0
-    if not force and not during_watch and release_watch_active(cfg, state, now):
+    if not (force or during_watch or timer) and release_watch_active(cfg, state, now):
         log.info("A release-morning watch is running now and handles checks; skipping this scheduled check.")
         return 0
     book = load_sites(paths.sites, cfg.adjacent_meters)

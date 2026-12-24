@@ -1,8 +1,8 @@
 # Release-morning watch.
 # New arrival dates open 6 months ahead, at 7:00 AM Eastern.
-# GitHub's timer can start runs late, so this starts EARLY (several tries
-# between ~5:15 and ~6:35 AM Eastern), waits inside the job until 6:50 AM,
-# then checks every minute until 7:30 AM (times are set in config.yaml).
+# Windows Task Scheduler on the PC starts this at 6:45 AM Eastern. GitHub's own
+# timer below is only a backup (it ran about 6 hours late on Dec 22-23, 2026).
+# It waits until 6:50, then checks every minute until 7:30 AM (config.yaml).
 # Runs on your PC (self-hosted runner "mohican-home"); see monitor.yml.
 # On days with no new dates in your range it exits within seconds.
 name: Release-morning watch

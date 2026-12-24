@@ -145,6 +145,7 @@ def main(argv=None) -> int:
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=["check", "release-watch", "validate", "build-sites", "test-discord", "watchdog"])
     p.add_argument("--force", action="store_true", help="check even if not due yet")
+    p.add_argument("--timer", action="store_true", help="started by the PC's timer (never pauses for a release watch)")
     p.add_argument("--dry-run", action="store_true", help="print messages instead of sending")
     p.add_argument("--send", action="store_true", help="(watchdog) post the offline warning to Discord")
     p.add_argument("--site", type=int, help="(validate) show night-by-night detail for one site")
@@ -158,7 +159,7 @@ def main(argv=None) -> int:
     try:
         if a.command == "check":
             cfg = load_config(paths.config)
-            return run_check(paths, _notifier(cfg.discord_enabled, a.dry_run), force=a.force)
+            return run_check(paths, _notifier(cfg.discord_enabled, a.dry_run), force=a.force, timer=a.timer)
         if a.command == "release-watch":
             cfg = load_config(paths.config)
             if a.wait_only:

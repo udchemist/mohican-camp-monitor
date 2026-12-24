@@ -2,7 +2,7 @@
 
 > **Where this copy is up to** (udchemist/mohican-camp-monitor, Dec 21, 2026)
 >
-> - ✅ Steps 1, 2, 3 and 3b are done: the repository exists, the home PC does the checks and wakes itself at 6:00 AM.
+> - ✅ Steps 1, 2, 3 and 3b are done: the repository exists, the home PC starts and runs the checks.
 > - ➡️ **Next: Step 4** (Discord webhook), then **Step 6** (send the test message).
 >
 > Setting up your own copy? Ignore this box and start at Step 1.
@@ -70,7 +70,9 @@ connection is what ReserveOhio sees.
    - **run as service:** type `N` (Step C starts it instead)
 5. You don't need to run the `./run.cmd` command GitHub shows at the end.
 
-**C. Make it start by itself and wake up for release mornings:**
+**C. Make it run by itself:**
+
+First install **GitHub CLI** from <https://cli.github.com>, then open PowerShell, type `gh auth login`, and follow the prompts to sign in with your browser. The PC uses this to start each check.
 
 1. On your repository's main page, click **Code → Download ZIP**, and unzip it.
 2. Open the unzipped folder, then `tools`, then `windows`.
@@ -78,18 +80,19 @@ connection is what ReserveOhio sees.
    - If Windows asks whether to run it, choose **Open**, or type `R` (Run once) and press Enter.
 4. It finishes with **All set**, or with a list of things to fix. It:
    - starts the runner hidden whenever you sign in to Windows (a file called `mohican-runner.vbs` in your Startup folder),
-   - creates the **Mohican monitor wake** task, which wakes the PC at 6:00 AM every day and keeps it awake until 7:40 AM,
-   - checks that Git and Python are installed.
+   - creates three tasks in Windows Task Scheduler: **Mohican monitor checks** (every 10 minutes), **Mohican monitor release watch** (6:45 AM Eastern), and **Mohican monitor keep awake** (only while plugged in; the screen still turns off),
+   - checks that Git, Python and GitHub CLI are ready.
 
 **D. Check it worked:** in **Settings → Actions → Runners**, your runner should show as **Idle**.
 
 **Keeping it running:**
 
 - The PC must be **on, plugged in and signed in** (locking the screen is fine). This matters most from about 6:15 to 7:30 AM Eastern on release mornings.
-- The 6:00 AM wake-up only works when plugged in, and can't start a PC that is shut down.
+- On battery the PC sleeps normally and checks stop. Nothing can start a PC that is shut down.
+- `timer.log` in the `actions-runner` folder lists every check the PC started.
 - If the PC was off, checks simply wait until it's back on.
 
-**To stop using a PC:** delete `mohican-runner.vbs` from its Startup folder (Win+R, type `shell:startup`, Enter), delete the **Mohican monitor wake** task in Task Scheduler, and remove the runner under **Settings → Actions → Runners**.
+**To stop using a PC:** delete `mohican-runner.vbs` from its Startup folder (Win+R, type `shell:startup`, Enter), delete the three **Mohican monitor** tasks in Task Scheduler, and remove the runner under **Settings → Actions → Runners**.
 
 **Safety:** never click **Approve and run** on a pull request from someone you don't know. It would run their code on your PC.
 
@@ -169,7 +172,7 @@ If anything shows a red ❌, click it to read the message, then see [TROUBLESHOO
 ## Step 7 — Confirm the automatic schedule works
 
 - Go back to **Actions → Check availability** about an hour later. You should see runs roughly every 10 minutes.
-  - Most finish in seconds with a message like "Not due yet". That's normal: a real check happens every 30 minutes.
+  - Most finish in seconds with a message like "Not due yet". That's normal: a real check happens every 10 minutes (`check_interval_minutes`), and GitHub's backup timer adds a few extra runs.
 - On the dashboard, **Last successful check** should never be more than about an hour old.
 - On release mornings, **Actions → Release-morning watch** shows a run lasting about an hour. On other days it finishes in seconds.
 
@@ -204,11 +207,11 @@ Use `status: preparing` while you're in the middle of a booking. The dashboard s
 
 ### Changing how often it checks
 
-In `config.yaml`, change `check_interval_minutes`. The smallest allowed value is 10. No other file needs changing.
+In `config.yaml`, change `check_interval_minutes`. The smallest allowed value is 10. No other file needs changing. (The PC asks every 10 minutes; the program skips until a check is due.)
 
 ### Pausing it
 
-Go to **Actions → Check availability**, click **···**, then **Disable workflow**. Do the same for **Release-morning watch** and **Offline warning** (otherwise it will report the monitor as offline). Use **Enable workflow** to turn them back on.
+On the PC, open **Task Scheduler** and disable **Mohican monitor checks** and **Mohican monitor release watch**. Then go to **Actions → Check availability**, click **···**, then **Disable workflow**. Do the same for **Release-morning watch** and **Offline warning** (otherwise it will report the monitor as offline). Use **Enable workflow** to turn them back on.
 
 ### Backup watch (🛟 alerts)
 
