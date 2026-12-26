@@ -1,0 +1,234 @@
+{
+ "backup_sites": {},
+ "consecutive_failures": 0,
+ "events": [
+  {
+   "at": "2026-12-21T12:27:50+00:00",
+   "key": "split:2027-06-11_2027-06-18:2@2027-06-11/2027-06-17,6@2027-06-17/2027-06-18",
+   "kind": "new",
+   "summary": "Fri Jun 11 \u2192 Fri Jun 18 (7 nights): Site 2 Jun 11\u2013Jun 17 \u2192 Site 6 Jun 17\u2013Jun 18"
+  },
+  {
+   "at": "2026-12-22T17:15:47+00:00",
+   "key": "single:67:2027-06-13_2027-06-20",
+   "kind": "new",
+   "summary": "Site 67 (Electric) \u00b7 Sun Jun 13 \u2192 Sun Jun 20 (7 nights)"
+  },
+  {
+   "at": "2026-12-22T17:15:47+00:00",
+   "key": "split:2027-06-12_2027-06-20:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-20",
+   "kind": "new",
+   "summary": "Sat Jun 12 \u2192 Sun Jun 20 (8 nights): Site 116 Jun 12\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 20"
+  },
+  {
+   "at": "2026-12-22T17:15:47+00:00",
+   "key": "split:2027-06-11_2027-06-20:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-20",
+   "kind": "new",
+   "summary": "Fri Jun 11 \u2192 Sun Jun 20 (9 nights): Site 124 Jun 11\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 20"
+  },
+  {
+   "at": "2026-12-22T17:15:47+00:00",
+   "key": "split:2027-06-12_2027-06-19:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-19",
+   "kind": "new",
+   "summary": "Sat Jun 12 \u2192 Sat Jun 19 (7 nights): Site 116 Jun 12\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 19"
+  },
+  {
+   "at": "2026-12-22T17:15:47+00:00",
+   "key": "split:2027-06-11_2027-06-19:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-19",
+   "kind": "new",
+   "summary": "Fri Jun 11 \u2192 Sat Jun 19 (8 nights): Site 124 Jun 11\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 19"
+  },
+  {
+   "at": "2026-12-23T13:36:09+00:00",
+   "key": "single:67:2027-06-13_2027-06-20",
+   "kind": "gone",
+   "summary": "Site 67 (Electric) \u00b7 Sun Jun 13 \u2192 Sun Jun 20 (7 nights)"
+  },
+  {
+   "at": "2026-12-23T13:36:09+00:00",
+   "key": "split:2027-06-11_2027-06-19:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-19",
+   "kind": "gone",
+   "summary": "Fri Jun 11 \u2192 Sat Jun 19 (8 nights): Site 124 Jun 11\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 19"
+  },
+  {
+   "at": "2026-12-23T13:36:09+00:00",
+   "key": "split:2027-06-11_2027-06-20:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-20",
+   "kind": "gone",
+   "summary": "Fri Jun 11 \u2192 Sun Jun 20 (9 nights): Site 124 Jun 11\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 20"
+  },
+  {
+   "at": "2026-12-23T13:36:09+00:00",
+   "key": "split:2027-06-12_2027-06-19:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-19",
+   "kind": "gone",
+   "summary": "Sat Jun 12 \u2192 Sat Jun 19 (7 nights): Site 116 Jun 12\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 19"
+  },
+  {
+   "at": "2026-12-23T13:36:09+00:00",
+   "key": "split:2027-06-12_2027-06-20:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-20",
+   "kind": "gone",
+   "summary": "Sat Jun 12 \u2192 Sun Jun 20 (8 nights): Site 116 Jun 12\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 20"
+  }
+ ],
+ "failure_alert_sent": null,
+ "group_ranges": {
+  "grouprange:2027-06-13_2027-06-20": {
+   "last_notified": null,
+   "last_notified_best": [],
+   "last_notified_total": 0,
+   "last_sites": [],
+   "last_total": 0,
+   "max_total": 1,
+   "max_total_at": "2026-12-22T17:15:47+00:00"
+  }
+ },
+ "last_attempt": "2026-12-26T13:15:09+00:00",
+ "last_error": null,
+ "last_success": "2026-12-26T13:15:09+00:00",
+ "opportunities": {
+  "single:67:2027-06-13_2027-06-20": {
+   "available": false,
+   "departure": "2027-06-20",
+   "first_seen": "2026-12-22T17:15:47+00:00",
+   "gone_at": "2026-12-23T13:36:09+00:00",
+   "gone_notified": true,
+   "key": "single:67:2027-06-13_2027-06-20",
+   "kind": "single",
+   "last_notified": "2026-12-22T17:15:47+00:00",
+   "last_seen": "2026-12-22T17:15:47+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 67 (Electric) \u00b7 Sun Jun 13 \u2192 Sun Jun 20 (7 nights)",
+   "times_reappeared": 0
+  },
+  "split:2027-06-11_2027-06-18:2@2027-06-11/2027-06-17,6@2027-06-17/2027-06-18": {
+   "available": true,
+   "departure": "2027-06-18",
+   "first_seen": "2026-12-21T12:27:50+00:00",
+   "gone_at": null,
+   "gone_notified": false,
+   "key": "split:2027-06-11_2027-06-18:2@2027-06-11/2027-06-17,6@2027-06-17/2027-06-18",
+   "kind": "split",
+   "last_notified": "2026-12-21T13:11:31+00:00",
+   "last_seen": "2026-12-26T13:15:09+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Fri Jun 11 \u2192 Fri Jun 18 (7 nights): Site 2 Jun 11\u2013Jun 17 \u2192 Site 6 Jun 17\u2013Jun 18",
+   "times_reappeared": 0
+  },
+  "split:2027-06-11_2027-06-19:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-19": {
+   "available": false,
+   "departure": "2027-06-19",
+   "first_seen": "2026-12-22T17:15:47+00:00",
+   "gone_at": "2026-12-23T13:36:09+00:00",
+   "gone_notified": true,
+   "key": "split:2027-06-11_2027-06-19:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-19",
+   "kind": "split",
+   "last_notified": "2026-12-22T17:15:47+00:00",
+   "last_seen": "2026-12-22T17:15:47+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Fri Jun 11 \u2192 Sat Jun 19 (8 nights): Site 124 Jun 11\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 19",
+   "times_reappeared": 0
+  },
+  "split:2027-06-11_2027-06-20:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-20": {
+   "available": false,
+   "departure": "2027-06-20",
+   "first_seen": "2026-12-22T17:15:47+00:00",
+   "gone_at": "2026-12-23T13:36:09+00:00",
+   "gone_notified": true,
+   "key": "split:2027-06-11_2027-06-20:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-20",
+   "kind": "split",
+   "last_notified": "2026-12-22T17:15:47+00:00",
+   "last_seen": "2026-12-22T17:15:47+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Fri Jun 11 \u2192 Sun Jun 20 (9 nights): Site 124 Jun 11\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 20",
+   "times_reappeared": 0
+  },
+  "split:2027-06-12_2027-06-19:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-19": {
+   "available": false,
+   "departure": "2027-06-19",
+   "first_seen": "2026-12-22T17:15:47+00:00",
+   "gone_at": "2026-12-23T13:36:09+00:00",
+   "gone_notified": true,
+   "key": "split:2027-06-12_2027-06-19:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-19",
+   "kind": "split",
+   "last_notified": "2026-12-22T17:15:47+00:00",
+   "last_seen": "2026-12-22T17:15:47+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Sat Jun 12 \u2192 Sat Jun 19 (7 nights): Site 116 Jun 12\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 19",
+   "times_reappeared": 0
+  },
+  "split:2027-06-12_2027-06-20:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-20": {
+   "available": false,
+   "departure": "2027-06-20",
+   "first_seen": "2026-12-22T17:15:47+00:00",
+   "gone_at": "2026-12-23T13:36:09+00:00",
+   "gone_notified": true,
+   "key": "split:2027-06-12_2027-06-20:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-20",
+   "kind": "split",
+   "last_notified": "2026-12-22T17:15:47+00:00",
+   "last_seen": "2026-12-22T17:15:47+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Sat Jun 12 \u2192 Sun Jun 20 (8 nights): Site 116 Jun 12\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 20",
+   "times_reappeared": 0
+  }
+ },
+ "previous_success": "2026-12-26T04:50:46+00:00",
+ "release_log": [
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-21",
+   "edge_before": null,
+   "previous_check": null,
+   "seen_at": "2026-12-21T12:27:50+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-22",
+   "edge_before": "2027-06-21",
+   "previous_check": "2026-12-22T09:37:45+00:00",
+   "seen_at": "2026-12-22T17:15:47+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-23",
+   "edge_before": "2027-06-22",
+   "previous_check": "2026-12-22T17:15:47+00:00",
+   "seen_at": "2026-12-23T13:36:09+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-24",
+   "edge_before": "2027-06-23",
+   "previous_check": "2026-12-24T08:40:21+00:00",
+   "seen_at": "2026-12-24T15:30:33+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-25",
+   "edge_before": "2027-06-24",
+   "previous_check": "2026-12-25T04:10:45+00:00",
+   "seen_at": "2026-12-25T18:02:59+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-26",
+   "edge_before": "2027-06-25",
+   "previous_check": "2026-12-26T04:50:46+00:00",
+   "seen_at": "2026-12-26T13:15:09+00:00"
+  }
+ ],
+ "reminders_sent": [
+  "2026-12-22",
+  "2026-12-24",
+  "2026-12-25",
+  "2026-12-26"
+ ],
+ "version": 1,
+ "website_alert_sent": null,
+ "window_edge": "2027-06-26",
+ "window_edge_seen_at": "2026-12-26T13:15:09+00:00"
+}
