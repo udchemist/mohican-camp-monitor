@@ -6,7 +6,7 @@ It **never books anything by itself**. When it finds something, you book it on R
 
 ## What it does
 
-- **Checks every 10 minutes while your PC is on and plugged in** (you can change this). Each check is one polite request to ReserveOhio's public availability data; no login is needed.
+- **Checks every 10 minutes while your PC is on and plugged in** (you can change this). Each check is a few polite requests to ReserveOhio's public availability data; no login is needed.
 - **Watches closely on release mornings.** New arrival dates open 6 months ahead, at 7:00 AM Eastern. On those mornings it watches every minute from 6:50 to 7:30 AM. The evening before, it posts a reminder.
 - **Finds every trip that fits:**
   - **Single-site stays:** 7–9 nights at one site, arriving June 11 or later and leaving by July 31.

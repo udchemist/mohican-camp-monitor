@@ -81,6 +81,14 @@ ReserveOhio may be blocking your home connection too: pause the monitor
 3. If ReserveOhio's internal campground number changed, update `facility_id` / `park_id` in `config.yaml`.
    - Find the new number by opening the Mohican campground on reserveohio.com. The page address ends in `#!park/PARK/FACILITY`.
 
+## "Monitor disagrees with ReserveOhio"
+
+The monitor's count of open sites differed from ReserveOhio's own search three checks in a row, so it may be missing sites or listing taken ones.
+
+1. Look on ReserveOhio directly until this is resolved.
+2. Go to **Actions → Check availability → Run workflow** and choose **validate (compare with the website)**. The end of the log lists each comparison as OK or DIFF.
+3. If DIFF lines keep appearing, ReserveOhio has probably changed how it presents its data and the program needs an update.
+
 ## GitHub Actions does not run on schedule
 
 - **Checks are more than about 20 minutes apart.** The PC starts them, not GitHub (whose timer can be 4–7 hours late and is only a backup). Check that the PC is plugged in and signed in, then open `timer.log` in the `actions-runner` folder: it should gain a "started" line every 10 minutes. If it says "failed", run `gh auth status` in PowerShell and sign in again with `gh auth login` if needed. If there are no new lines, run `setup-pc.ps1` again.

@@ -112,6 +112,8 @@ Automated *booking* is different. It would require storing your passwords, drivi
 | All sites released simultaneously? | **[ASSUMPTION: yes]** — the window is set facility-wide (one `FutureBookingEnds` date for all units). |
 | Up to 14 consecutive nights | **Yes** [VERIFIED] |
 
+> **Correction, Dec 30, 2026.** Two statements in this plan were wrong: one request does *not* cover June 11 – July 31 (answers stop after 21 nights), and nights past the window edge that nobody has reserved are left out of the data, not marked free. The first version read those as taken and missed open sites from Dec 21 to Dec 30. See [HOW-IT-WORKS](HOW-IT-WORKS.md).
+
 ### ⚠️ Critical finding: stays extend past the window
 
 The live data shows **existing reservations running past the window edge**: 877 booked nights after June 20, out to July 1. So the window limits the **arrival** date only; once your arrival is bookable, you can book up to 14 nights.

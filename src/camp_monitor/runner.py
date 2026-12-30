@@ -14,7 +14,7 @@ from .config import Config, load_bookings, load_config
 from .notify import Notifier, NotifyError
 from .releases import EASTERN, releases_on
 from .report import build_context, render
-from .reserveohio import ReserveOhioClient, ReserveOhioError, ReserveOhioFormatError, Snapshot
+from .reserveohio import ReserveOhioClient, ReserveOhioError, ReserveOhioFormatError, Snapshot, count_open
 from .sites import SiteBook, load_sites
 from .state import State, iso, parse_time
 from .tracker import Plan, update
@@ -23,6 +23,7 @@ from .watchdog import back_online_message
 log = logging.getLogger(__name__)
 ALERT_REPEAT = dt.timedelta(hours=6)
 FAILURES_BEFORE_ALERT = 3
+MISMATCHES_BEFORE_ALERT = 3
 
 
 @dataclass
@@ -92,6 +93,45 @@ def _revert(state: State, plan: Plan, before: dict) -> None:
         o.gone_notified = False
 
 
+def cross_check(cfg: Config, state: State, snap: Snapshot, client: ReserveOhioClient,
+                now: dt.datetime) -> M.Message | None:
+    """Compare our reading of the data with ReserveOhio's own search.
+
+    Uses the newest bookable arrival date, because stays that run past the
+    window edge are the easiest to misread. Someone booking between the two
+    requests can cause a one-off difference, so only a difference that lasts
+    MISMATCHES_BEFORE_ALERT checks in a row is reported."""
+    arrival = min(snap.last_bookable_arrival, cfg.last_arrival)
+    if arrival < max(cfg.earliest_arrival, now.astimezone(EASTERN).date()):
+        return None
+    try:
+        theirs = client.search_counts(cfg.park_id, cfg.facility_id, arrival, cfg.min_nights)
+    except ReserveOhioError as e:
+        log.warning("Could not double-check against ReserveOhio's search: %s", e)
+        return None
+    ours = count_open(snap, arrival, cfg.min_nights)
+    diff = [f"{t}: monitor sees {ours.get(t, 0)}, ReserveOhio's search says {theirs.get(t, 0)}"
+            for t in cfg.allowed_types if ours.get(t, 0) != theirs.get(t, 0)]
+    if not diff:
+        log.info("Double-check OK: matches ReserveOhio's search for %s, %d nights.", arrival, cfg.min_nights)
+        state.mismatches = 0
+        if state.mismatch_alert_sent:
+            state.mismatch_alert_sent = None
+            return M.status_message("✅ Monitor matches ReserveOhio again",
+                                    ["Its results agree with ReserveOhio's own search."], ok=True)
+        return None
+    state.mismatches += 1
+    log.warning("Differs from ReserveOhio's search for %s, %d nights: %s", arrival, cfg.min_nights, "; ".join(diff))
+    if state.mismatches < MISMATCHES_BEFORE_ALERT or not _alert_due(state.mismatch_alert_sent, now):
+        return None
+    state.mismatch_alert_sent = iso(now)
+    return M.status_message(
+        "⚠️ Monitor disagrees with ReserveOhio",
+        [f"For arrival {arrival:%a %b} {arrival.day}, {cfg.min_nights} nights:", *diff, "",
+         "The monitor may be missing sites or listing ones that are taken. "
+         "Check ReserveOhio directly until this is fixed."], ok=False)
+
+
 def run_check(paths: Paths, notifier: Notifier | None, client: ReserveOhioClient | None = None,
               now: dt.datetime | None = None, force: bool = False, during_watch: bool = False,
               snapshot: Snapshot | None = None, timer: bool = False) -> int:
@@ -122,7 +162,9 @@ def run_check(paths: Paths, notifier: Notifier | None, client: ReserveOhioClient
         return 0
 
     try:
-        snap = snapshot or (client or ReserveOhioClient()).snapshot(cfg.facility_id, first, cfg.last_night)
+        if snapshot is None and client is None:
+            client = ReserveOhioClient()
+        snap = snapshot or client.snapshot(cfg.facility_id, first, cfg.last_night)
     except ReserveOhioError as e:
         log.error("%s", e)
         state.record_failure(now, str(e))
@@ -185,6 +227,12 @@ def run_check(paths: Paths, notifier: Notifier | None, client: ReserveOhioClient
     back = back_online_message(cfg, state, now)
     if back:
         to_send.append(back)
+
+    # The release watch checks every minute, so it skips this extra request.
+    if snapshot is None and not during_watch:
+        note = cross_check(cfg, state, snap, client, now)
+        if note:
+            to_send.append(note)
 
     if state.failure_alert_sent or state.website_alert_sent:
         to_send.append(M.status_message("✅ Monitor is working again",

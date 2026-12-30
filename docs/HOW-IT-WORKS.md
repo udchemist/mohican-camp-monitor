@@ -2,7 +2,9 @@
 
 ## Where availability comes from
 
-ReserveOhio's website gets its availability from a public data service run by its vendor (UseDirect / Tyler Technologies). The monitor reads the same data, and **one request returns every Mohican site's night-by-night status** for your whole date range.
+ReserveOhio's website gets its availability from a public data service run by its vendor (UseDirect / Tyler Technologies). The monitor reads the same data, and **two or three requests return every Mohican site's night-by-night status** for your whole date range (ReserveOhio sends at most three weeks at a time).
+
+Each regular check then asks ReserveOhio's own search how many sites are open for the newest arrival date and compares. If the two disagree three checks in a row, you get a Discord warning.
 
 It does not:
 - log in
@@ -19,6 +21,7 @@ Facts verified from live data (Dec 2026):
 | Phone-only sites (not offered online) | 45, 47, 56, 105, 132 — ignored |
 | Booking window | Arrival dates up to 6 calendar months ahead |
 | Stays past the window edge | Allowed — the window limits the **arrival** date only |
+| Nights past the window edge that nobody has reserved | **Left out** of ReserveOhio's data. The monitor counts them as open (confirmed against ReserveOhio's search, Dec 28 and 30, 2026) |
 | Maximum stay | 14 nights |
 | Minimum stay | Usually 2 nights when the stay includes a Friday or Saturday night (read per night from the data) |
 

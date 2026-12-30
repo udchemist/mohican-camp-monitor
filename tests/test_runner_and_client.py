@@ -213,7 +213,7 @@ class Sess:
 def test_client_retries_transient_errors():
     s = Sess([requests.ConnectionError("x"), 503, 200])
     c = ReserveOhioClient(session=s, sleep=lambda *_: None)
-    snap = c.snapshot(515, D(2027, 6, 11), D(2027, 7, 30))
+    snap = c.snapshot(515, D(2027, 6, 18), D(2027, 6, 20))
     assert s.calls == 3 and "001" in snap.sites
 
 

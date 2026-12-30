@@ -60,6 +60,8 @@ class State:
     last_error: str | None = None
     failure_alert_sent: str | None = None
     website_alert_sent: str | None = None
+    mismatches: int = 0                    # checks in a row that disagreed with ReserveOhio's search
+    mismatch_alert_sent: str | None = None
     window_edge: str | None = None
     window_edge_seen_at: str | None = None
     release_log: list[dict] = field(default_factory=list)

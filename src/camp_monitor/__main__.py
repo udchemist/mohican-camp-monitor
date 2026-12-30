@@ -15,6 +15,7 @@ import datetime as dt
 import logging
 import os
 import sys
+import time
 from pathlib import Path
 
 from .config import ConfigError, load_config
@@ -38,7 +39,7 @@ def _notifier(cfg_enabled: bool, dry_run: bool):
 def cmd_validate(paths: Paths, site: int | None) -> int:
     from .analysis import Context
     from .releases import EASTERN
-    from .reserveohio import ReserveOhioClient
+    from .reserveohio import ReserveOhioClient, count_open
     from .sites import load_sites
     cfg = load_config(paths.config)
     book = load_sites(paths.sites, cfg.adjacent_meters)
@@ -69,6 +70,22 @@ def cmd_validate(paths: Paths, site: int | None) -> int:
         free = [n for n in sorted(ctx.eligible) if ctx.free(n, d)]
         tag = "" if d <= snap.last_bookable_arrival else "  (past window edge: only reachable by an earlier arrival)"
         print(f"  {d:%a %b %d}: {len(free):3d}  {' '.join(map(str, free[:30]))}{' …' if len(free) > 30 else ''}{tag}")
+    print("\nCompared with ReserveOhio's own search (all sites, before your exclusions):")
+    client, bad = ReserveOhioClient(), 0
+    last = min(snap.last_bookable_arrival, cfg.last_arrival)
+    for back, n in ((0, cfg.min_nights), (0, cfg.max_nights), (1, cfg.min_nights), (3, cfg.min_nights), (7, cfg.min_nights)):
+        arrival = last - dt.timedelta(days=back)
+        if arrival < first:
+            continue
+        ours, theirs = count_open(snap, arrival, n), client.search_counts(cfg.park_id, cfg.facility_id, arrival, n)
+        for t in sorted(set(ours) | set(theirs)):
+            same = ours.get(t, 0) == theirs.get(t, 0)
+            bad += not same
+            print(f"  {'OK  ' if same else 'DIFF'} {arrival:%a %b %d}, {n} nights, {t}: "
+                  f"monitor {ours.get(t, 0)}, ReserveOhio {theirs.get(t, 0)}")
+        time.sleep(1)
+    print("All match." if not bad else f"{bad} difference(s). Run again: someone may have just booked. "
+          "If it repeats, see TROUBLESHOOTING.md.")
     if site is not None:
         s = next((x for x in snap.sites.values() if x.number == site), None)
         if not s:

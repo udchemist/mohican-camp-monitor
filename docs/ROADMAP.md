@@ -23,7 +23,8 @@
 - **Booking help in alerts:** every alert says how to book and names each site the way ReserveOhio lists it.
 - **Backup watch:** a separate search for the backup stay (Jun 21 → Jul 4) near the sites already booked (112, 117), with its own 🛟 alerts and dashboard section.
 - **The PC starts the checks (Dec 24).** GitHub's timer ran only every 4–7 hours and missed the Dec 22 and 23 release mornings. Windows Task Scheduler now starts a check every 10 minutes and the release watch at 6:45 AM Eastern, and keeps the PC awake while plugged in.
-- 92 automated tests, including real ReserveOhio data captured on 2026-12-20.
+- **Missed-sites fix (Dec 30).** The monitor had been reading open nights past the booking cutoff as taken, and never saw dates after about July 1. Both are fixed, and every regular check is now compared with ReserveOhio's own search.
+- 106 automated tests, including real ReserveOhio data captured on 2026-12-20.
 
 ## Next (small, worth doing)
 
