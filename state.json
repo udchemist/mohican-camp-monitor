@@ -1,0 +1,1060 @@
+{
+ "backup_sites": {},
+ "consecutive_failures": 0,
+ "events": [
+  {
+   "at": "2026-12-21T12:27:50+00:00",
+   "key": "split:2027-06-11_2027-06-18:2@2027-06-11/2027-06-17,6@2027-06-17/2027-06-18",
+   "kind": "new",
+   "summary": "Fri Jun 11 \u2192 Fri Jun 18 (7 nights): Site 2 Jun 11\u2013Jun 17 \u2192 Site 6 Jun 17\u2013Jun 18"
+  },
+  {
+   "at": "2026-12-22T17:15:47+00:00",
+   "key": "single:67:2027-06-13_2027-06-20",
+   "kind": "new",
+   "summary": "Site 67 (Electric) \u00b7 Sun Jun 13 \u2192 Sun Jun 20 (7 nights)"
+  },
+  {
+   "at": "2026-12-22T17:15:47+00:00",
+   "key": "split:2027-06-12_2027-06-20:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-20",
+   "kind": "new",
+   "summary": "Sat Jun 12 \u2192 Sun Jun 20 (8 nights): Site 116 Jun 12\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 20"
+  },
+  {
+   "at": "2026-12-22T17:15:47+00:00",
+   "key": "split:2027-06-11_2027-06-20:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-20",
+   "kind": "new",
+   "summary": "Fri Jun 11 \u2192 Sun Jun 20 (9 nights): Site 124 Jun 11\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 20"
+  },
+  {
+   "at": "2026-12-22T17:15:47+00:00",
+   "key": "split:2027-06-12_2027-06-19:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-19",
+   "kind": "new",
+   "summary": "Sat Jun 12 \u2192 Sat Jun 19 (7 nights): Site 116 Jun 12\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 19"
+  },
+  {
+   "at": "2026-12-22T17:15:47+00:00",
+   "key": "split:2027-06-11_2027-06-19:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-19",
+   "kind": "new",
+   "summary": "Fri Jun 11 \u2192 Sat Jun 19 (8 nights): Site 124 Jun 11\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 19"
+  },
+  {
+   "at": "2026-12-23T13:36:09+00:00",
+   "key": "single:67:2027-06-13_2027-06-20",
+   "kind": "gone",
+   "summary": "Site 67 (Electric) \u00b7 Sun Jun 13 \u2192 Sun Jun 20 (7 nights)"
+  },
+  {
+   "at": "2026-12-23T13:36:09+00:00",
+   "key": "split:2027-06-11_2027-06-19:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-19",
+   "kind": "gone",
+   "summary": "Fri Jun 11 \u2192 Sat Jun 19 (8 nights): Site 124 Jun 11\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 19"
+  },
+  {
+   "at": "2026-12-23T13:36:09+00:00",
+   "key": "split:2027-06-11_2027-06-20:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-20",
+   "kind": "gone",
+   "summary": "Fri Jun 11 \u2192 Sun Jun 20 (9 nights): Site 124 Jun 11\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 20"
+  },
+  {
+   "at": "2026-12-23T13:36:09+00:00",
+   "key": "split:2027-06-12_2027-06-19:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-19",
+   "kind": "gone",
+   "summary": "Sat Jun 12 \u2192 Sat Jun 19 (7 nights): Site 116 Jun 12\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 19"
+  },
+  {
+   "at": "2026-12-23T13:36:09+00:00",
+   "key": "split:2027-06-12_2027-06-20:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-20",
+   "kind": "gone",
+   "summary": "Sat Jun 12 \u2192 Sun Jun 20 (8 nights): Site 116 Jun 12\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 20"
+  },
+  {
+   "at": "2026-12-27T21:39:14+00:00",
+   "key": "split:2027-06-11_2027-06-18:2@2027-06-11/2027-06-17,6@2027-06-17/2027-06-18",
+   "kind": "gone",
+   "summary": "Fri Jun 11 \u2192 Fri Jun 18 (7 nights): Site 2 Jun 11\u2013Jun 17 \u2192 Site 6 Jun 17\u2013Jun 18"
+  },
+  {
+   "at": "2026-12-30T17:19:56+00:00",
+   "key": "single:115:2027-06-30_2027-07-07",
+   "kind": "new",
+   "summary": "Site 115 (Electric) \u00b7 Wed Jun 30 \u2192 Wed Jul 7 (7 nights)"
+  },
+  {
+   "at": "2026-12-30T17:19:56+00:00",
+   "key": "single:115:2027-06-30_2027-07-08",
+   "kind": "new",
+   "summary": "Site 115 (Electric) \u00b7 Wed Jun 30 \u2192 Thu Jul 8 (8 nights)"
+  },
+  {
+   "at": "2026-12-30T17:19:56+00:00",
+   "key": "single:115:2027-06-30_2027-07-09",
+   "kind": "new",
+   "summary": "Site 115 (Electric) \u00b7 Wed Jun 30 \u2192 Fri Jul 9 (9 nights)"
+  },
+  {
+   "at": "2026-12-31T05:00:35+00:00",
+   "key": "single:115:2027-06-30_2027-07-07",
+   "kind": "gone",
+   "summary": "Site 115 (Electric) \u00b7 Wed Jun 30 \u2192 Wed Jul 7 (7 nights)"
+  },
+  {
+   "at": "2026-12-31T05:00:35+00:00",
+   "key": "single:115:2027-06-30_2027-07-08",
+   "kind": "gone",
+   "summary": "Site 115 (Electric) \u00b7 Wed Jun 30 \u2192 Thu Jul 8 (8 nights)"
+  },
+  {
+   "at": "2026-12-31T05:00:35+00:00",
+   "key": "single:115:2027-06-30_2027-07-09",
+   "kind": "gone",
+   "summary": "Site 115 (Electric) \u00b7 Wed Jun 30 \u2192 Fri Jul 9 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:4:2027-07-01_2027-07-08",
+   "kind": "new",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:14:2027-07-01_2027-07-08",
+   "kind": "new",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:101:2027-07-01_2027-07-08",
+   "kind": "new",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:108:2027-07-01_2027-07-08",
+   "kind": "new",
+   "summary": "Site 108 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:130:2027-07-01_2027-07-08",
+   "kind": "new",
+   "summary": "Site 130 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:147:2027-07-01_2027-07-08",
+   "kind": "new",
+   "summary": "Site 147 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:4:2027-07-01_2027-07-09",
+   "kind": "new",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:14:2027-07-01_2027-07-09",
+   "kind": "new",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:101:2027-07-01_2027-07-09",
+   "kind": "new",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:108:2027-07-01_2027-07-09",
+   "kind": "new",
+   "summary": "Site 108 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:130:2027-07-01_2027-07-09",
+   "kind": "new",
+   "summary": "Site 130 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:147:2027-07-01_2027-07-09",
+   "kind": "new",
+   "summary": "Site 147 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:4:2027-07-01_2027-07-10",
+   "kind": "new",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:14:2027-07-01_2027-07-10",
+   "kind": "new",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:101:2027-07-01_2027-07-10",
+   "kind": "new",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:108:2027-07-01_2027-07-10",
+   "kind": "new",
+   "summary": "Site 108 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:130:2027-07-01_2027-07-10",
+   "kind": "new",
+   "summary": "Site 130 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:00:15+00:00",
+   "key": "single:147:2027-07-01_2027-07-10",
+   "kind": "new",
+   "summary": "Site 147 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:03:20+00:00",
+   "key": "single:108:2027-07-01_2027-07-08",
+   "kind": "gone",
+   "summary": "Site 108 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:03:20+00:00",
+   "key": "single:108:2027-07-01_2027-07-09",
+   "kind": "gone",
+   "summary": "Site 108 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:03:20+00:00",
+   "key": "single:108:2027-07-01_2027-07-10",
+   "kind": "gone",
+   "summary": "Site 108 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:04:23+00:00",
+   "key": "single:130:2027-07-01_2027-07-08",
+   "kind": "gone",
+   "summary": "Site 130 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:04:23+00:00",
+   "key": "single:130:2027-07-01_2027-07-09",
+   "kind": "gone",
+   "summary": "Site 130 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:04:23+00:00",
+   "key": "single:130:2027-07-01_2027-07-10",
+   "kind": "gone",
+   "summary": "Site 130 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:05:25+00:00",
+   "key": "single:147:2027-07-01_2027-07-08",
+   "kind": "gone",
+   "summary": "Site 147 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:05:25+00:00",
+   "key": "single:147:2027-07-01_2027-07-09",
+   "kind": "gone",
+   "summary": "Site 147 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:05:25+00:00",
+   "key": "single:147:2027-07-01_2027-07-10",
+   "kind": "gone",
+   "summary": "Site 147 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:06:28+00:00",
+   "key": "single:101:2027-07-01_2027-07-08",
+   "kind": "gone",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:06:28+00:00",
+   "key": "single:101:2027-07-01_2027-07-09",
+   "kind": "gone",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:06:28+00:00",
+   "key": "single:101:2027-07-01_2027-07-10",
+   "kind": "gone",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:07:30+00:00",
+   "key": "single:4:2027-07-01_2027-07-08",
+   "kind": "gone",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:07:30+00:00",
+   "key": "single:4:2027-07-01_2027-07-09",
+   "kind": "gone",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:07:30+00:00",
+   "key": "single:4:2027-07-01_2027-07-10",
+   "kind": "gone",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:09:34+00:00",
+   "key": "single:14:2027-07-01_2027-07-08",
+   "kind": "gone",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:09:34+00:00",
+   "key": "single:14:2027-07-01_2027-07-09",
+   "kind": "gone",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:09:34+00:00",
+   "key": "single:14:2027-07-01_2027-07-10",
+   "kind": "gone",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:24:55+00:00",
+   "key": "single:4:2027-07-01_2027-07-08",
+   "kind": "back",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:24:55+00:00",
+   "key": "single:14:2027-07-01_2027-07-08",
+   "kind": "back",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:24:55+00:00",
+   "key": "single:101:2027-07-01_2027-07-08",
+   "kind": "back",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:24:55+00:00",
+   "key": "single:4:2027-07-01_2027-07-09",
+   "kind": "back",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:24:55+00:00",
+   "key": "single:14:2027-07-01_2027-07-09",
+   "kind": "back",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:24:55+00:00",
+   "key": "single:101:2027-07-01_2027-07-09",
+   "kind": "back",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:24:55+00:00",
+   "key": "single:4:2027-07-01_2027-07-10",
+   "kind": "back",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:24:55+00:00",
+   "key": "single:14:2027-07-01_2027-07-10",
+   "kind": "back",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:24:55+00:00",
+   "key": "single:101:2027-07-01_2027-07-10",
+   "kind": "back",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T12:25:56+00:00",
+   "key": "single:101:2027-07-01_2027-07-08",
+   "kind": "gone",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T12:25:56+00:00",
+   "key": "single:101:2027-07-01_2027-07-09",
+   "kind": "gone",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T12:25:56+00:00",
+   "key": "single:101:2027-07-01_2027-07-10",
+   "kind": "gone",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T13:10:36+00:00",
+   "key": "single:14:2027-07-01_2027-07-08",
+   "kind": "gone",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T13:10:36+00:00",
+   "key": "single:14:2027-07-01_2027-07-09",
+   "kind": "gone",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T13:10:36+00:00",
+   "key": "single:14:2027-07-01_2027-07-10",
+   "kind": "gone",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T13:20:37+00:00",
+   "key": "single:14:2027-07-01_2027-07-08",
+   "kind": "back",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T13:20:37+00:00",
+   "key": "single:14:2027-07-01_2027-07-09",
+   "kind": "back",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T13:20:37+00:00",
+   "key": "single:14:2027-07-01_2027-07-10",
+   "kind": "back",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T13:20:37+00:00",
+   "key": "single:4:2027-07-01_2027-07-08",
+   "kind": "gone",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T13:20:37+00:00",
+   "key": "single:4:2027-07-01_2027-07-09",
+   "kind": "gone",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T13:20:37+00:00",
+   "key": "single:4:2027-07-01_2027-07-10",
+   "kind": "gone",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  },
+  {
+   "at": "2027-01-01T16:24:08+00:00",
+   "key": "single:14:2027-07-01_2027-07-08",
+   "kind": "gone",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)"
+  },
+  {
+   "at": "2027-01-01T16:24:08+00:00",
+   "key": "single:14:2027-07-01_2027-07-09",
+   "kind": "gone",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)"
+  },
+  {
+   "at": "2027-01-01T16:24:08+00:00",
+   "key": "single:14:2027-07-01_2027-07-10",
+   "kind": "gone",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)"
+  }
+ ],
+ "failure_alert_sent": null,
+ "group_ranges": {
+  "grouprange:2027-06-13_2027-06-20": {
+   "last_notified": null,
+   "last_notified_best": [],
+   "last_notified_total": 0,
+   "last_sites": [],
+   "last_total": 0,
+   "max_total": 1,
+   "max_total_at": "2026-12-22T17:15:47+00:00"
+  },
+  "grouprange:2027-06-30_2027-07-07": {
+   "last_notified": null,
+   "last_notified_best": [],
+   "last_notified_total": 0,
+   "last_sites": [],
+   "last_total": 0,
+   "max_total": 1,
+   "max_total_at": "2026-12-30T17:19:56+00:00"
+  },
+  "grouprange:2027-06-30_2027-07-08": {
+   "last_notified": null,
+   "last_notified_best": [],
+   "last_notified_total": 0,
+   "last_sites": [],
+   "last_total": 0,
+   "max_total": 1,
+   "max_total_at": "2026-12-30T17:19:56+00:00"
+  },
+  "grouprange:2027-06-30_2027-07-09": {
+   "last_notified": null,
+   "last_notified_best": [],
+   "last_notified_total": 0,
+   "last_sites": [],
+   "last_total": 0,
+   "max_total": 1,
+   "max_total_at": "2026-12-30T17:19:56+00:00"
+  },
+  "grouprange:2027-07-01_2027-07-08": {
+   "last_notified": "2027-01-01T16:24:08+00:00",
+   "last_notified_best": [],
+   "last_notified_total": 0,
+   "last_sites": [],
+   "last_total": 0,
+   "max_total": 6,
+   "max_total_at": "2027-01-01T12:00:15+00:00"
+  },
+  "grouprange:2027-07-01_2027-07-09": {
+   "last_notified": "2027-01-01T16:24:08+00:00",
+   "last_notified_best": [],
+   "last_notified_total": 0,
+   "last_sites": [],
+   "last_total": 0,
+   "max_total": 6,
+   "max_total_at": "2027-01-01T12:00:15+00:00"
+  },
+  "grouprange:2027-07-01_2027-07-10": {
+   "last_notified": "2027-01-01T16:24:08+00:00",
+   "last_notified_best": [],
+   "last_notified_total": 0,
+   "last_sites": [],
+   "last_total": 0,
+   "max_total": 6,
+   "max_total_at": "2027-01-01T12:00:15+00:00"
+  }
+ },
+ "last_attempt": "2027-01-01T17:10:48+00:00",
+ "last_error": null,
+ "last_success": "2027-01-01T17:10:48+00:00",
+ "mismatch_alert_sent": null,
+ "mismatches": 0,
+ "opportunities": {
+  "single:101:2027-07-01_2027-07-08": {
+   "available": false,
+   "departure": "2027-07-08",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T12:25:56+00:00",
+   "gone_notified": true,
+   "key": "single:101:2027-07-01_2027-07-08",
+   "kind": "single",
+   "last_notified": "2027-01-01T12:00:15+00:00",
+   "last_seen": "2027-01-01T12:24:55+00:00",
+   "needs_notify": true,
+   "reappeared_at": "2027-01-01T12:24:55+00:00",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)",
+   "times_reappeared": 1
+  },
+  "single:101:2027-07-01_2027-07-09": {
+   "available": false,
+   "departure": "2027-07-09",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T12:25:56+00:00",
+   "gone_notified": true,
+   "key": "single:101:2027-07-01_2027-07-09",
+   "kind": "single",
+   "last_notified": "2027-01-01T12:00:15+00:00",
+   "last_seen": "2027-01-01T12:24:55+00:00",
+   "needs_notify": true,
+   "reappeared_at": "2027-01-01T12:24:55+00:00",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)",
+   "times_reappeared": 1
+  },
+  "single:101:2027-07-01_2027-07-10": {
+   "available": false,
+   "departure": "2027-07-10",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T12:25:56+00:00",
+   "gone_notified": true,
+   "key": "single:101:2027-07-01_2027-07-10",
+   "kind": "single",
+   "last_notified": "2027-01-01T12:00:15+00:00",
+   "last_seen": "2027-01-01T12:24:55+00:00",
+   "needs_notify": true,
+   "reappeared_at": "2027-01-01T12:24:55+00:00",
+   "summary": "Site 101 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)",
+   "times_reappeared": 1
+  },
+  "single:108:2027-07-01_2027-07-08": {
+   "available": false,
+   "departure": "2027-07-08",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T12:03:20+00:00",
+   "gone_notified": true,
+   "key": "single:108:2027-07-01_2027-07-08",
+   "kind": "single",
+   "last_notified": "2027-01-01T12:00:15+00:00",
+   "last_seen": "2027-01-01T12:02:19+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 108 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)",
+   "times_reappeared": 0
+  },
+  "single:108:2027-07-01_2027-07-09": {
+   "available": false,
+   "departure": "2027-07-09",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T12:03:20+00:00",
+   "gone_notified": true,
+   "key": "single:108:2027-07-01_2027-07-09",
+   "kind": "single",
+   "last_notified": "2027-01-01T12:00:15+00:00",
+   "last_seen": "2027-01-01T12:02:19+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 108 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)",
+   "times_reappeared": 0
+  },
+  "single:108:2027-07-01_2027-07-10": {
+   "available": false,
+   "departure": "2027-07-10",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T12:03:20+00:00",
+   "gone_notified": true,
+   "key": "single:108:2027-07-01_2027-07-10",
+   "kind": "single",
+   "last_notified": "2027-01-01T12:00:15+00:00",
+   "last_seen": "2027-01-01T12:02:19+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 108 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)",
+   "times_reappeared": 0
+  },
+  "single:115:2027-06-30_2027-07-07": {
+   "available": false,
+   "departure": "2027-07-07",
+   "first_seen": "2026-12-30T17:19:56+00:00",
+   "gone_at": "2026-12-31T05:00:35+00:00",
+   "gone_notified": true,
+   "key": "single:115:2027-06-30_2027-07-07",
+   "kind": "single",
+   "last_notified": "2026-12-30T17:19:56+00:00",
+   "last_seen": "2026-12-31T04:50:36+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 115 (Electric) \u00b7 Wed Jun 30 \u2192 Wed Jul 7 (7 nights)",
+   "times_reappeared": 0
+  },
+  "single:115:2027-06-30_2027-07-08": {
+   "available": false,
+   "departure": "2027-07-08",
+   "first_seen": "2026-12-30T17:19:56+00:00",
+   "gone_at": "2026-12-31T05:00:35+00:00",
+   "gone_notified": true,
+   "key": "single:115:2027-06-30_2027-07-08",
+   "kind": "single",
+   "last_notified": "2026-12-30T17:19:56+00:00",
+   "last_seen": "2026-12-31T04:50:36+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 115 (Electric) \u00b7 Wed Jun 30 \u2192 Thu Jul 8 (8 nights)",
+   "times_reappeared": 0
+  },
+  "single:115:2027-06-30_2027-07-09": {
+   "available": false,
+   "departure": "2027-07-09",
+   "first_seen": "2026-12-30T17:19:56+00:00",
+   "gone_at": "2026-12-31T05:00:35+00:00",
+   "gone_notified": true,
+   "key": "single:115:2027-06-30_2027-07-09",
+   "kind": "single",
+   "last_notified": "2026-12-30T17:19:56+00:00",
+   "last_seen": "2026-12-31T04:50:36+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 115 (Electric) \u00b7 Wed Jun 30 \u2192 Fri Jul 9 (9 nights)",
+   "times_reappeared": 0
+  },
+  "single:130:2027-07-01_2027-07-08": {
+   "available": false,
+   "departure": "2027-07-08",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T12:04:23+00:00",
+   "gone_notified": true,
+   "key": "single:130:2027-07-01_2027-07-08",
+   "kind": "single",
+   "last_notified": "2027-01-01T12:00:15+00:00",
+   "last_seen": "2027-01-01T12:03:20+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 130 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)",
+   "times_reappeared": 0
+  },
+  "single:130:2027-07-01_2027-07-09": {
+   "available": false,
+   "departure": "2027-07-09",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T12:04:23+00:00",
+   "gone_notified": true,
+   "key": "single:130:2027-07-01_2027-07-09",
+   "kind": "single",
+   "last_notified": "2027-01-01T12:00:15+00:00",
+   "last_seen": "2027-01-01T12:03:20+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 130 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)",
+   "times_reappeared": 0
+  },
+  "single:130:2027-07-01_2027-07-10": {
+   "available": false,
+   "departure": "2027-07-10",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T12:04:23+00:00",
+   "gone_notified": true,
+   "key": "single:130:2027-07-01_2027-07-10",
+   "kind": "single",
+   "last_notified": "2027-01-01T12:00:15+00:00",
+   "last_seen": "2027-01-01T12:03:20+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 130 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)",
+   "times_reappeared": 0
+  },
+  "single:147:2027-07-01_2027-07-08": {
+   "available": false,
+   "departure": "2027-07-08",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T12:05:25+00:00",
+   "gone_notified": true,
+   "key": "single:147:2027-07-01_2027-07-08",
+   "kind": "single",
+   "last_notified": "2027-01-01T12:00:15+00:00",
+   "last_seen": "2027-01-01T12:04:23+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 147 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)",
+   "times_reappeared": 0
+  },
+  "single:147:2027-07-01_2027-07-09": {
+   "available": false,
+   "departure": "2027-07-09",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T12:05:25+00:00",
+   "gone_notified": true,
+   "key": "single:147:2027-07-01_2027-07-09",
+   "kind": "single",
+   "last_notified": "2027-01-01T12:00:15+00:00",
+   "last_seen": "2027-01-01T12:04:23+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 147 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)",
+   "times_reappeared": 0
+  },
+  "single:147:2027-07-01_2027-07-10": {
+   "available": false,
+   "departure": "2027-07-10",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T12:05:25+00:00",
+   "gone_notified": true,
+   "key": "single:147:2027-07-01_2027-07-10",
+   "kind": "single",
+   "last_notified": "2027-01-01T12:00:15+00:00",
+   "last_seen": "2027-01-01T12:04:23+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 147 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)",
+   "times_reappeared": 0
+  },
+  "single:14:2027-07-01_2027-07-08": {
+   "available": false,
+   "departure": "2027-07-08",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T16:24:08+00:00",
+   "gone_notified": true,
+   "key": "single:14:2027-07-01_2027-07-08",
+   "kind": "single",
+   "last_notified": "2027-01-01T13:00:42+00:00",
+   "last_seen": "2027-01-01T13:30:37+00:00",
+   "needs_notify": true,
+   "reappeared_at": "2027-01-01T13:20:37+00:00",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)",
+   "times_reappeared": 2
+  },
+  "single:14:2027-07-01_2027-07-09": {
+   "available": false,
+   "departure": "2027-07-09",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T16:24:08+00:00",
+   "gone_notified": true,
+   "key": "single:14:2027-07-01_2027-07-09",
+   "kind": "single",
+   "last_notified": "2027-01-01T13:00:42+00:00",
+   "last_seen": "2027-01-01T13:30:37+00:00",
+   "needs_notify": true,
+   "reappeared_at": "2027-01-01T13:20:37+00:00",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)",
+   "times_reappeared": 2
+  },
+  "single:14:2027-07-01_2027-07-10": {
+   "available": false,
+   "departure": "2027-07-10",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T16:24:08+00:00",
+   "gone_notified": true,
+   "key": "single:14:2027-07-01_2027-07-10",
+   "kind": "single",
+   "last_notified": "2027-01-01T13:00:42+00:00",
+   "last_seen": "2027-01-01T13:30:37+00:00",
+   "needs_notify": true,
+   "reappeared_at": "2027-01-01T13:20:37+00:00",
+   "summary": "Site 14 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)",
+   "times_reappeared": 2
+  },
+  "single:4:2027-07-01_2027-07-08": {
+   "available": false,
+   "departure": "2027-07-08",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T13:20:37+00:00",
+   "gone_notified": true,
+   "key": "single:4:2027-07-01_2027-07-08",
+   "kind": "single",
+   "last_notified": "2027-01-01T13:00:42+00:00",
+   "last_seen": "2027-01-01T13:10:36+00:00",
+   "needs_notify": false,
+   "reappeared_at": "2027-01-01T12:24:55+00:00",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Thu Jul 8 (7 nights)",
+   "times_reappeared": 1
+  },
+  "single:4:2027-07-01_2027-07-09": {
+   "available": false,
+   "departure": "2027-07-09",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T13:20:37+00:00",
+   "gone_notified": true,
+   "key": "single:4:2027-07-01_2027-07-09",
+   "kind": "single",
+   "last_notified": "2027-01-01T13:00:42+00:00",
+   "last_seen": "2027-01-01T13:10:36+00:00",
+   "needs_notify": false,
+   "reappeared_at": "2027-01-01T12:24:55+00:00",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Fri Jul 9 (8 nights)",
+   "times_reappeared": 1
+  },
+  "single:4:2027-07-01_2027-07-10": {
+   "available": false,
+   "departure": "2027-07-10",
+   "first_seen": "2027-01-01T12:00:15+00:00",
+   "gone_at": "2027-01-01T13:20:37+00:00",
+   "gone_notified": true,
+   "key": "single:4:2027-07-01_2027-07-10",
+   "kind": "single",
+   "last_notified": "2027-01-01T13:00:42+00:00",
+   "last_seen": "2027-01-01T13:10:36+00:00",
+   "needs_notify": false,
+   "reappeared_at": "2027-01-01T12:24:55+00:00",
+   "summary": "Site 4 (Electric) \u00b7 Thu Jul 1 \u2192 Sat Jul 10 (9 nights)",
+   "times_reappeared": 1
+  },
+  "single:67:2027-06-13_2027-06-20": {
+   "available": false,
+   "departure": "2027-06-20",
+   "first_seen": "2026-12-22T17:15:47+00:00",
+   "gone_at": "2026-12-23T13:36:09+00:00",
+   "gone_notified": true,
+   "key": "single:67:2027-06-13_2027-06-20",
+   "kind": "single",
+   "last_notified": "2026-12-22T17:15:47+00:00",
+   "last_seen": "2026-12-22T17:15:47+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Site 67 (Electric) \u00b7 Sun Jun 13 \u2192 Sun Jun 20 (7 nights)",
+   "times_reappeared": 0
+  },
+  "split:2027-06-11_2027-06-18:2@2027-06-11/2027-06-17,6@2027-06-17/2027-06-18": {
+   "available": false,
+   "departure": "2027-06-18",
+   "first_seen": "2026-12-21T12:27:50+00:00",
+   "gone_at": "2026-12-27T21:39:14+00:00",
+   "gone_notified": true,
+   "key": "split:2027-06-11_2027-06-18:2@2027-06-11/2027-06-17,6@2027-06-17/2027-06-18",
+   "kind": "split",
+   "last_notified": "2026-12-21T13:11:31+00:00",
+   "last_seen": "2026-12-26T23:10:52+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Fri Jun 11 \u2192 Fri Jun 18 (7 nights): Site 2 Jun 11\u2013Jun 17 \u2192 Site 6 Jun 17\u2013Jun 18",
+   "times_reappeared": 0
+  },
+  "split:2027-06-11_2027-06-19:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-19": {
+   "available": false,
+   "departure": "2027-06-19",
+   "first_seen": "2026-12-22T17:15:47+00:00",
+   "gone_at": "2026-12-23T13:36:09+00:00",
+   "gone_notified": true,
+   "key": "split:2027-06-11_2027-06-19:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-19",
+   "kind": "split",
+   "last_notified": "2026-12-22T17:15:47+00:00",
+   "last_seen": "2026-12-22T17:15:47+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Fri Jun 11 \u2192 Sat Jun 19 (8 nights): Site 124 Jun 11\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 19",
+   "times_reappeared": 0
+  },
+  "split:2027-06-11_2027-06-20:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-20": {
+   "available": false,
+   "departure": "2027-06-20",
+   "first_seen": "2026-12-22T17:15:47+00:00",
+   "gone_at": "2026-12-23T13:36:09+00:00",
+   "gone_notified": true,
+   "key": "split:2027-06-11_2027-06-20:124@2027-06-11/2027-06-14,67@2027-06-14/2027-06-20",
+   "kind": "split",
+   "last_notified": "2026-12-22T17:15:47+00:00",
+   "last_seen": "2026-12-22T17:15:47+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Fri Jun 11 \u2192 Sun Jun 20 (9 nights): Site 124 Jun 11\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 20",
+   "times_reappeared": 0
+  },
+  "split:2027-06-12_2027-06-19:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-19": {
+   "available": false,
+   "departure": "2027-06-19",
+   "first_seen": "2026-12-22T17:15:47+00:00",
+   "gone_at": "2026-12-23T13:36:09+00:00",
+   "gone_notified": true,
+   "key": "split:2027-06-12_2027-06-19:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-19",
+   "kind": "split",
+   "last_notified": "2026-12-22T17:15:47+00:00",
+   "last_seen": "2026-12-22T17:15:47+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Sat Jun 12 \u2192 Sat Jun 19 (7 nights): Site 116 Jun 12\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 19",
+   "times_reappeared": 0
+  },
+  "split:2027-06-12_2027-06-20:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-20": {
+   "available": false,
+   "departure": "2027-06-20",
+   "first_seen": "2026-12-22T17:15:47+00:00",
+   "gone_at": "2026-12-23T13:36:09+00:00",
+   "gone_notified": true,
+   "key": "split:2027-06-12_2027-06-20:116@2027-06-12/2027-06-14,67@2027-06-14/2027-06-20",
+   "kind": "split",
+   "last_notified": "2026-12-22T17:15:47+00:00",
+   "last_seen": "2026-12-22T17:15:47+00:00",
+   "needs_notify": false,
+   "reappeared_at": null,
+   "summary": "Sat Jun 12 \u2192 Sun Jun 20 (8 nights): Site 116 Jun 12\u2013Jun 14 \u2192 Site 67 Jun 14\u2013Jun 20",
+   "times_reappeared": 0
+  }
+ },
+ "previous_success": "2027-01-01T17:00:52+00:00",
+ "release_log": [
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-21",
+   "edge_before": null,
+   "previous_check": null,
+   "seen_at": "2026-12-21T12:27:50+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-22",
+   "edge_before": "2027-06-21",
+   "previous_check": "2026-12-22T09:37:45+00:00",
+   "seen_at": "2026-12-22T17:15:47+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-23",
+   "edge_before": "2027-06-22",
+   "previous_check": "2026-12-22T17:15:47+00:00",
+   "seen_at": "2026-12-23T13:36:09+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-24",
+   "edge_before": "2027-06-23",
+   "previous_check": "2026-12-24T08:40:21+00:00",
+   "seen_at": "2026-12-24T15:30:33+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-25",
+   "edge_before": "2027-06-24",
+   "previous_check": "2026-12-25T04:10:45+00:00",
+   "seen_at": "2026-12-25T18:02:59+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-26",
+   "edge_before": "2027-06-25",
+   "previous_check": "2026-12-26T04:50:46+00:00",
+   "seen_at": "2026-12-26T13:15:09+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-27",
+   "edge_before": "2027-06-26",
+   "previous_check": "2026-12-26T23:10:52+00:00",
+   "seen_at": "2026-12-27T21:39:14+00:00"
+  },
+  {
+   "during_release_watch": true,
+   "edge_after": "2027-06-28",
+   "edge_before": "2027-06-27",
+   "previous_check": "2026-12-28T11:59:04+00:00",
+   "seen_at": "2026-12-28T12:00:04+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-29",
+   "edge_before": "2027-06-28",
+   "previous_check": "2026-12-28T18:20:19+00:00",
+   "seen_at": "2026-12-29T12:36:54+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-30",
+   "edge_before": "2027-06-29",
+   "previous_check": "2026-12-30T02:40:52+00:00",
+   "seen_at": "2026-12-30T17:16:26+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-29",
+   "edge_before": "2027-06-30",
+   "previous_check": "2026-12-31T04:50:36+00:00",
+   "seen_at": "2026-12-31T05:00:35+00:00"
+  },
+  {
+   "during_release_watch": false,
+   "edge_after": "2027-06-30",
+   "edge_before": "2027-06-29",
+   "previous_check": "2026-12-31T11:50:38+00:00",
+   "seen_at": "2026-12-31T12:00:36+00:00"
+  },
+  {
+   "during_release_watch": true,
+   "edge_after": "2027-07-01",
+   "edge_before": "2027-06-30",
+   "previous_check": "2027-01-01T11:59:14+00:00",
+   "seen_at": "2027-01-01T12:00:15+00:00"
+  }
+ ],
+ "reminders_sent": [
+  "2026-12-22",
+  "2026-12-24",
+  "2026-12-25",
+  "2026-12-26",
+  "2026-12-27",
+  "2026-12-28",
+  "2026-12-30",
+  "2027-01-01"
+ ],
+ "version": 1,
+ "website_alert_sent": null,
+ "window_edge": "2027-07-01",
+ "window_edge_seen_at": "2027-01-01T12:00:15+00:00"
+}
